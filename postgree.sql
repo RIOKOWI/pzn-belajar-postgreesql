@@ -104,3 +104,17 @@ where id = '3' -- pada id 3
 delete -- query hapus data
 from products -- dari tabel products
 where id = '3'; -- id yang 3
+
+
+-- query alias untuk field
+select id as code, -- id menjadi alias code
+       name as "Nama Barang", -- name menjadi Nama Barang, gunakan "" jika ingin alias lebih dari 1 kata
+       price as "Harga Barang" -- price menjadi Harga Barang, gunakan "" jika ingin alias lebih dari 1 kata
+from products; -- dari tabel products
+
+-- query alias untuk tabel
+select p.id as code, -- id menjadi alias code
+       p.name as "Nama Barang", -- name menjadi Nama Barang, gunakan "" jika ingin alias lebih dari 1 kata
+       p.price as "Harga Barang" -- price menjadi Harga Barang, gunakan "" jika ingin alias lebih dari 1 kata
+from products as p; -- dari tabel products alias p
+-- berguna untuk join table nantinya

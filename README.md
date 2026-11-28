@@ -421,7 +421,32 @@ where id = '3'; -- id yang 3
 ```
 
 
+# Alias
+## Alias
+- PostgreSQL memiliki fitur untuk melakukan alias untuk kolom dan tabel
+- Alias berguna jika kita ingin mengubah nama kolom atau nama tabel ketika melakukan SELECT data
+- Mungkin saat ini alias untuk tabel tidak terlalu terlihat gunanya, tapi nanti ketika kita telah mempelajari tentang JOIN, maka fitur alias untuk tabel sangat berguna sekali
 
+## Alias untuk Kolom
+```sql
+-- query alias untuk field
+select id as code, -- id menjadi alias code
+       name as "Nama Barang", -- name menjadi Nama Barang, gunakan "" jika ingin alias lebih dari 1 kata
+       price as "Harga Barang" -- price menjadi Harga Barang, gunakan "" jika ingin alias lebih dari 1 kata
+from products; -- dari tabel products
+```
+
+## Alias untuk Tabel
+```sql
+-- query alias untuk tabel
+select p.id as code, -- id menjadi alias code
+       p.name as "Nama Barang", -- name menjadi Nama Barang, gunakan "" jika ingin alias lebih dari 1 kata
+       p.price as "Harga Barang" -- price menjadi Harga Barang, gunakan "" jika ingin alias lebih dari 1 kata
+from products as p; -- dari tabel products alias p
+-- berguna untuk join table nantinya
+```
+
+---
 
 
 
