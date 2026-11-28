@@ -35,6 +35,24 @@
 - Secara garis besar, semua perintah SQL di Relational Database itu hampir sama, namun biasanya tiap DBMS ada improvement yang membedakan hal-hal kecil dalam perintah SQL, namun secara garis besar perintahnya tetap sama
 
 
+# Pengenalan PostgreSQL
+## PostgreSQL
+- PostgreSQL adalah DBMS Relational OpenSource yang sangat populer, terutama di perusahaan enterprise
+- Tidak hanya OpenSource, PostgreSQL juga gratis untuk digunakan
+- Proyek PostgreSQL dimulai sejak tahun 1986, dibawah arahan Professor Michael Stonebreaker di Universitas California, Berkeley
+- PostgreSQL sangat populer sekali dikalangan perusahaan Enterprise
+- [https://www.postgresql.org/](https://www.postgresql.org/)
+
+## Kenapa Belajar PostgreSQL?
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.gac9afe3d86_0_346#slide=id.gac9afe3d86_0_346](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.gac9afe3d86_0_346#slide=id.gac9afe3d86_0_346)
+
+## PostgreSQL vs MySQL
+- MySQL sampai sekarang menjadi salah satu DBMS OpenSource yang paling populer di dunia
+- Namun, banyak perusahaan besar yang menggunakan database PostgreSQL, hal ini dikarenakan PostgreSQL memiliki fitur yang lebih kaya dibandingkan MySQL
+- MySQL fokus pada performa dan kecepatan, oleh karena itu fitur nya tidak sebanyak di PostgreSQL
+
+
+
 
 
 
