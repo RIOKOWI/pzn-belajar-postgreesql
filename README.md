@@ -490,7 +490,11 @@ where category != 'Lain-lain'; --  tampilkan semua data yang category nya bukan 
 
 ## Mencari Data dengan Operator AND
 ```sql
-
+-- query oparator AND
+select * from products
+where price >= 10000
+and category != 'Lain-lain';
+-- jika salah satu value nya false, data nya tidak akan tampil
 ```
 
 ## Hasil Operator OR 

@@ -126,3 +126,10 @@ where price > 10000; --  tampilkan semua data yang harganya lebih dari 10000
 
 select * from products
 where category != 'Lain-lain'; --  tampilkan semua data yang category nya bukan 'Lain-lain'
+
+
+-- query oparator AND
+select * from products
+where price >= 10000
+and category != 'Lain-lain';
+-- jika salah satu value nya false, data nya tidak akan tampil
