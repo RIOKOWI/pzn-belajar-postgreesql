@@ -154,6 +154,24 @@ drop database nama_database;
 
 ---
 
+# Tipe Data Date dan Time
+## Tipe Data Date dan Time
+- Selain tipe data Number dan String, biasanya kadang kita sering menyimpan data waktu atau tanggal
+- Sebenarnya bisa kita gunakan String untuk menyimpan data waktu atau tanggal, namun itu tidak direkomendasikan, karena akan menyulitkan kita ketika nanti butuh melakukan manipulasi waktu atau tanggal di PostgreSQL
+
+## Jenis-Jenis Tipe Data Date dan Time
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.gad64b59e1e_0_270#slide=id.gad64b59e1e_0_270](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.gad64b59e1e_0_270#slide=id.gad64b59e1e_0_270)
+
+## Format Tipe Data Date dan Time
+- Format penulisan tipe data waktu, bisa menggunakan format 
+- Timestamp : YYYY-MM-dd HH:mm:ss
+- Date : YYYY-MM-dd
+- Time : HH:mm:ss
+
+---
+
+
+
 
 Contoh di file :
 - [postgree.sql](postgree.sql)
