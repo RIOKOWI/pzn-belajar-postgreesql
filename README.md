@@ -170,6 +170,12 @@ drop database nama_database;
 
 ---
 
+# Tipe Data Boolean
+## Tipe Data Boolean
+- BOOLEAN adalah tipe data kebenaran, yang artinya datanya hanya ada dua jenis, benar atau salah
+- Benar direpresentasikan dengan data TRUE, sedangkan salah direpresentasikan dengan data FALSE
+
+--- 
 
 
 
