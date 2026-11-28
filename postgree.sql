@@ -98,3 +98,9 @@ where id = '2'; -- pada id 2
 update products
 set price = price + 80000 -- ubah data harga awal + value baru
 where id = '3' -- pada id 3
+
+
+-- query delete data products
+delete -- query hapus data
+from products -- dari tabel products
+where id = '3'; -- id yang 3
