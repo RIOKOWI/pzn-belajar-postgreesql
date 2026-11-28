@@ -68,7 +68,7 @@ psql --host=localhost --port=5432 --dbname=postgres --username=cungpret --passwo
 
 ## Melihat Semua Database di PostgreSQL
 ```sql
-\l
+\l -- command untuk psql
 -- atau
 select datname from pg_database;
 ```
@@ -88,5 +88,10 @@ drop database nama_database;
 \c namadatabase
 ```
 
+---
+
+
+Contoh di file :
+- [postgree.sql](postgree.sql)
 
 
