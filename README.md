@@ -228,6 +228,35 @@ create table barang ( -- query membuat table dan field columnya
 \d nama_tabel -- khusus psql
 ```
 
+## Mengubah Table
+```sql
+alter table barang -- query ubah isi table barang
+    add column qty int, -- menambah column baru
+    drop column name; -- hapus column yang sudah ada
+    
+alter table barang -- rename column harus pisah dengan query yang lain
+    RENAME column harga to price -- ubah nama column
+```
+
+## Null Value
+- Null adalah nilai ketika kita tidak mengisi data ke dalam kolom
+- Secara default, saat kita membuat kolom, kolom tersebut bisa bernilai NULL, jika kita tidak ingin menerima nilai NULL, kita bisa menambahkan NOT NULL ketika pembuatan kolom nya
+
+## Default Value
+- Saat kita menyimpan data ke dalam tabel, lalu kita hanya menyimpan beberapa kolom (tidak semuanya), kolom yang tidak kita beri nilai secara default nilainya adalah NULL
+- Jika kita ingin mengubah default value nya, kita bisa menambahkan perintah DEFAULT NILAI ketika pembuatan kolom nya
+- Khusus tipe data DATETIME atau TIMESTAMP, jika kita ingin menggunakan default value dengan nilai waktu saat ini, kita bisa gunakan kata kunci CURRENT_TIMESTAMP
+
+## Membuat Ulang Table
+```sql
+TRUNCATE nama_tabel;
+```
+
+## Menghapus Table
+```sql
+DROP TABLE nama_tabel;
+```
+
 
 
 
