@@ -64,8 +64,13 @@ create table products ( -- query membuat table beserta column/fieldnya
     price int not null,
     quantity int not null default 0,
     created_at timestamp not null default current_timestamp,
-    primary key(id)
+    primary key(id) -- kasih primary key ke field id
 );
 
 alter table products
     add primary key (id) -- query untuk menambah primary key dalam field yang sudah ada(id)
+
+
+select id, name, price, quantity -- ambil beberapa field
+from products -- dari tabel products
+where quantity = 5; -- dan tampilkan field dengan/punya quantity value nya 5

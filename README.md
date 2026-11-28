@@ -329,15 +329,39 @@ select id, name, price, quantity from products; -- best practice jika data nya s
 
 ## Menambah Primary Key Ketika Membuat Tabel
 ```sql
-
+create table products ( -- query membuat table beserta column/fieldnya
+    id varchar(10) not null,
+    name varchar(100) not null,
+    description text,
+    price int not null,
+    quantity int not null default 0,
+    created_at timestamp not null default current_timestamp,
+    primary key(id) -- kasih primary key ke field id
+);
 ```
 
 ## Menambah Primary Key di Tabel
 ```sql
-
+alter table products
+    add primary key (id) -- query untuk menambah primary key dalam field yang sudah ada(id)
 ```
 
+---
 
+# Where Clause
+## Where Clause
+- Saat mengambil data menggunakan perintah SQL SELECT, kadang kita ingin melakukan pencarian data
+- Misal, kita ingin mengambil data barang yang harganya 1jt, atau mengambil data barang yang quantity nya 0 (stok nya kosong)
+- Hal ini bisa kita lakukan dengan WHERE clause setelah perintah SELECT
+
+## Mencari Data
+```sql
+select id, name, price, quantity -- ambil beberapa field
+from products -- dari tabel products
+where quantity = 5; -- dan tampilkan field dengan/punya quantity value nya 5
+```
+
+---
 
 
 
