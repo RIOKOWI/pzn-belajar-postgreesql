@@ -130,6 +130,29 @@ drop database nama_database;
 
 ---
 
+# Tipe Data String
+## Tipe Data String
+- Selain number, biasanya kita sering menyimpan data di dalam tabel dalam bentuk tulisan
+- Tipe data ini namanya tipe data String atau Text
+- Ada banyak tipe data String di PostgreSQL
+
+## CHAR dan VARCHAR
+- Pertama tipe data String di PostgreSQL adalah CHAR dan VARCHAR
+- Kita bisa menentukan jumlah panjang maksimal karakter yang bisa ditampung oleh CHAR dan VARCHAR dengan menggunakan kurung buka lalu masukan jumlah maksimal karakter dan diakhiri kurung tutup
+- Misal, CHAR(10) atau VARCHAR(10) artinya tipe data String dengan maksimal jumlah karakternya adalah 10 karakter
+- Maksimum ukuran CHAR atau VARCHAR adalah 65535 karakter
+
+## Perbedaan CHAR dan VARCHAR
+- [https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.gad64b59e1e_0_243#slide=id.gad64b59e1e_0_243](https://docs.google.com/presentation/d/
+1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.gad64b59e1e_0_243#slide=id.gad64b59e1e_0_243)
+- kalo data kecil gunakan VARCHAR() kalo data besar gunakan CHAR()
+
+
+## TEXT
+- Selain CHAR dan VARCHAR, tipe data String yang lainnya adalah TEXT
+- Berbeda dengan CHAR dan VARCHAR yang kita bisa tentukan panjang maksimum nya, TEXT tidak memiliki maksimum  panjang nya
+
+---
 
 
 Contoh di file :
