@@ -507,7 +507,11 @@ and category != 'Lain-lain';
 
 ## Mencari Data dengan Operator OR
 ```sql
-
+-- query operator OR
+select * from products
+where price > 1000
+and category = 'Makanan'
+-- jika salah satu value nya false, data nya tetap akan muncul, kecuali jika dua dua nya salah
 ```
 
 ## Prioritas dengan Kurung ()

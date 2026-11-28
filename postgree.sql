@@ -133,3 +133,9 @@ select * from products
 where price >= 10000
 and category != 'Lain-lain';
 -- jika salah satu value nya false, data nya tidak akan tampil
+
+-- query operator OR
+select * from products
+where price > 1000
+and category = 'Makanan'
+-- jika salah satu value nya false, data nya tetap akan muncul, kecuali jika dua dua nya salah
