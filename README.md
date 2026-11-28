@@ -52,8 +52,41 @@
 - MySQL fokus pada performa dan kecepatan, oleh karena itu fitur nya tidak sebanyak di PostgreSQL
 
 
+# Database
+## Database
+- Database adalah tempat kita menyimpan table di PostgreSQL
+- Jika kita misalkan table di PostgreSQL adalah sebuah file, maka database adalah folder nya, dimana kita bisa menyimpan banyak table di sebuah database
+- Biasanya pembuatan kita akan membuat satu database untuk satu jenis aplikasi, walaupun satu aplikasi bisa menggunakan lebih dari satu database, namun lumrahnya, satu aplikasi akan menggunakan satu database
 
+## DBMS
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.gad64b59e1e_0_92#slide=id.gad64b59e1e_0_92](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.gad64b59e1e_0_92#slide=id.gad64b59e1e_0_92)
 
+## Menggunakan PostgreSQL Client
+```sql
+psql --host=localhost --port=5432 --dbname=postgres --username=cungpret --password
+```
+
+## Melihat Semua Database di PostgreSQL
+```sql
+\l
+-- atau
+select datname from pg_database;
+```
+
+## Membuat Database
+```sql
+create database nama_database;
+```
+
+## Menghapus Database
+```sql
+drop database nama_database;
+```
+
+## Menggunakan Database
+```sql
+\c namadatabase
+```
 
 
 
