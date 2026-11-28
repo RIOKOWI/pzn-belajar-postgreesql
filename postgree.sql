@@ -53,3 +53,19 @@ values('3', 'dongle', '*****', 100000, 10),
 select * from products; -- lihat semua data di dalam tabel products
 
 select id, name, price, quantity from products; -- best practice jika data nya sudah banyak/mengambil data beberapa field yang hanya ingin kita lihat
+
+
+drop table products; -- menghapus tabel products
+
+create table products ( -- query membuat table beserta column/fieldnya
+    id varchar(10) not null,
+    name varchar(100) not null,
+    description text,
+    price int not null,
+    quantity int not null default 0,
+    created_at timestamp not null default current_timestamp,
+    primary key(id)
+);
+
+alter table products
+    add primary key (id) -- query untuk menambah primary key dalam field yang sudah ada(id)
