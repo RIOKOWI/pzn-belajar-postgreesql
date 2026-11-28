@@ -551,7 +551,10 @@ where name ilike '%u%'; -- tampilkan semua data(incase sensitive) yang mengandun
 
 ## Mencari Menggunakan NULL Operator
 ```sql
-
+-- query null operator
+select * from products
+where description is not null
+and category is null -- query untuk menampilkan semua data dengan description yang ada isinya & category yang gak ada isinya
 ```
 
 ## BETWEEN Operator
@@ -563,7 +566,10 @@ where name ilike '%u%'; -- tampilkan semua data(incase sensitive) yang mengandun
 
 ## Mencari Menggunakan BETWEEN Operator
 ```sql
-
+-- query between
+select * from products
+where price between 500 and 15000 -- menampilkan semua data dengan harga di antara 500 dan 15000
+-- where price not between 500 and 15000 -- menampilkan semua data dengan harga bukan di antara 500 dan 15000
 ```
 
 ## IN Operator
