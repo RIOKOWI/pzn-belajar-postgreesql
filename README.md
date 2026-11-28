@@ -90,6 +90,24 @@ drop database nama_database;
 
 ---
 
+# Tipe Data
+## Tipe Data
+- Saat kita membuat tabel di Excel, kita bisa menentukan tipe data apa yang kita masukkan ke tiap kolom di Excel
+- Di PostgreSQL, kita juga bisa menentukan tipe data tiap kolom yang kita buat di sebuah tabel
+- Ada banyak sekali tipe data yang tersedia di PostgreSQL, dari yang sederhana, sampai yang kompleks.
+- Biasanya kita akan menggunakan tipe data sesuai dengan kebutuhan kolom yang perlu kita buat
+
+
+| ID (Number) | Nama (Text) | Harga (Number) | Jumlah (Number) |
+|-------------|------------|---------------|-----------------|
+| 1           | Apel       | 5000          | 100             |
+| 2           | Jeruk      | 2000          | 200             |
+| 3           | Semangka   | 10000         | 50              |
+| ...           | ...   | ...         | ...              |
+
+---
+
+
 
 Contoh di file :
 - [postgree.sql](postgree.sql)
