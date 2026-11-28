@@ -177,6 +177,19 @@ drop database nama_database;
 
 --- 
 
+# Tipe Data Enum
+## Tipe Data Enum
+- Saat membuat kolom, kadang ada jenis tipe data Text, namun isi datanya sudah fix, misal Jenis Kelamin, Kategori, dan sejenisnya
+- Kasus seperti itu bisa menggunakan tipe data Enum
+- Tipe data Enum harus dibuat terlebih dahulu, dan ditentukan Value yang diperbolehkan
+
+## Membuat Tipe Data Enum
+- Untuk membuat tipe data enum, kita bisa menggunakan perintah :
+```sql
+CREATE TYPE NAMA_ENUM AS ENUM ('VALUE1', 'VALUE2', 'VALUE3');
+```
+
+
 
 
 Contoh di file :
