@@ -363,6 +363,52 @@ where quantity = 5; -- dan tampilkan field dengan/punya quantity value nya 5
 
 ---
 
+# Update Data
+## Update Data
+- Untuk mengubah data di tabel, kita bisa menggunakan perintah SQL UPDATE
+- Saat menggunakan SQL UPDATE, kita harus memberi tahu data mana yang akan di update dengan WHERE clause
+- Hati-hati ketika meng-update data di table, jika sampai WHERE clause nya salah, bisa-bisa kita malah meng-update seluruh data di tabel
+- Untuk update, kita harus beritahu, kolom mana yang akan di update
+
+## Menambah Kolom Kategori
+```sql
+create type product_category as enum ('Makanan', 'Minuman', 'Lain-lain'); -- membuat enum product_ctegory dengan 3 value
+
+alter table products
+    add column category product_category -- menambahkan colum category dengan tipe data enum(product_category) yang baru saja kita buat
+```
+
+## Mengubah Satu Kolom
+```sql
+-- query update data products 1 kolom
+update products -- update data di dalam tabel product
+set category = 'Makanan' -- ubah nilai field category menjadi Makanan
+where id = '1'; -- pada data dengan id 1
+```
+
+## Mengubah Beberapa Kolom
+```sql
+-- update data products lebih dari 1 field
+update products
+set category = 'Minuman', -- update data dari field category
+    description = 'Segaaaaaaaarrrrrr' -- dan data dari field description
+where id = '2'; -- pada id 2
+```
+
+## Mengubah Dengan Value di Kolom
+```sql
+-- update data dengan value di field
+update products
+set price = price + 80000 -- ubah data harga awal + value baru
+where id = '3' -- pada id 3
+```
+
+---
+
+
+
+
+
 
 
 
