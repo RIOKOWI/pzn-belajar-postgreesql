@@ -139,3 +139,7 @@ select * from products
 where price > 1000
 and category = 'Makanan'
 -- jika salah satu value nya false, data nya tetap akan muncul, kecuali jika dua dua nya salah
+
+-- priority()
+select * from products
+where category = 'Makanan' or (quantity >= 5 and price >= 5000) -- prioritas yang di dalam kurung() dulu lalu compare dengan di luar kurung() lalu tampilkan datanya
