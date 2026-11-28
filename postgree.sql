@@ -143,3 +143,7 @@ and category = 'Makanan'
 -- priority()
 select * from products
 where category = 'Makanan' or (quantity >= 5 and price >= 5000) -- prioritas yang di dalam kurung() dulu lalu compare dengan di luar kurung() lalu tampilkan datanya
+
+-- query ilike
+select * from products
+where name ilike '%u%'; -- tampilkan semua data(incase sensitive) yang mengandung huruf u 

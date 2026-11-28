@@ -538,7 +538,9 @@ where category = 'Makanan' or (quantity >= 5 and price >= 5000) -- prioritas yan
 
 ## Mencari Menggunakan LIKE Operator
 ```sql
-
+-- query ilike
+select * from products
+where name ilike '%u%'; -- tampilkan semua data(incase sensitive) yang mengandung huruf u 
 ```
 
 ## NULL Operator
