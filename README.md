@@ -107,6 +107,29 @@ drop database nama_database;
 
 ---
 
+# Tipe Data Number
+## Tipe Data Number
+- Secara garis besar, tipe data number di PostgreSQL ada dua jenis;
+- Integer, atau tipe number bilangan bulat
+- Floating Point, atau tipe data number pecahan
+
+## Tipe Data Number
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.gad64b59e1e_0_187#slide=id.gad64b59e1e_0_187](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.gad64b59e1e_0_187#slide=id.gad64b59e1e_0_187)
+
+## DECIMAL / NUMERIC
+- Selain Integer dan Floating Point, di PostgreSQL terdapat tipe data DECIMAL / NUMERIC
+- Ini tipe data number khusus yang bisa ditentukan jumlah precision dan scale nya
+
+| NUMERIC       | Min      | Max     |
+|---------------|----------|---------|
+| NUMERIC(5, 2) | -999.99  | 999.99  |
+| NUMERIC(5, 0) | -99999   | 99999   |
+| NUMERIC(3, 1) | -99.9    | 99.9    |
+| NUMERIC(3)    | -999     | 999     |
+
+
+---
+
 
 
 Contoh di file :
