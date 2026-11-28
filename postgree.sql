@@ -158,3 +158,12 @@ and category is null -- query untuk menampilkan semua data dengan description ya
 select * from products
 where price between 500 and 15000 -- menampilkan semua data dengan harga di antara 500 dan 15000
 -- where price not between 500 and 15000 -- menampilkan semua data dengan harga bukan di antara 500 dan 15000
+
+
+-- query IN sama seperti OR
+select * from products
+where category in('Makanan', 'Minuman'); -- tampilkan semua data dengan kategori Makanan & Minuman. jika mau menambaha kondisi tambahkan lagi saja kondisi di dalam kurung 
+
+-- order by clause
+select * from products
+order by price asc, id desc -- tmpilkan products dari harga yang paling murah dengan id yang paling baru

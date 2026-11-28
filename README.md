@@ -579,8 +579,27 @@ where price between 500 and 15000 -- menampilkan semua data dengan harga di anta
 
 ## Mencari Menggunakan IN Operator
 ```sql
-
+-- query IN sama seperti OR
+select * from products
+where category in('Makanan', 'Minuman'); -- tampilkan semua data dengan kategori Makanan & Minuman. jika mau menambaha kondisi tambahkan lagi saja kondisi di dalam kurung 
 ```
+
+---
+
+# Order By Clause
+## Order By Clause
+- Untuk mengurutkan data ketika kita menggunakan perintah SQL SELECT, kita bisa menambahkan ORDER BY clause
+- ORDER BY clause digunakan untuk mengurutkan data berdasarkan kolom yang dipilih, dan jenis urutan (ASC atau DESC)
+- Kita juga bisa mengurutkan tidak hanya terhadap satu kolom, tapi beberapa kolom
+
+## Mengurutkan Data
+```sql
+-- order by clause
+select * from products
+order by price asc, id desc -- tmpilkan products dari harga yang paling murah dengan id yang paling baru
+```
+
+
 
 
 
