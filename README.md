@@ -189,6 +189,46 @@ drop database nama_database;
 CREATE TYPE NAMA_ENUM AS ENUM ('VALUE1', 'VALUE2', 'VALUE3');
 ```
 
+---
+
+# Tipe Data Lainnya
+## Dan Lain-Lain
+- Sebenarnya masih banyak jenis tipe data yang lain yang didukung oleh PostgreSQL, namun itu bisa kita pelajari jika memang ada kebutuhan spesifik
+- Seperti misal tipe data binary, json, xml dan lain-lain
+- [https://www.postgresql.org/docs/current/datatype.html](https://www.postgresql.org/docs/current/datatype.html)
+
+---
+
+# Table
+## Table
+- Data biasanya disimpan di dalam tabel di PostgreSQL
+- Tiap tabel biasanya menyimpan satu jenis data, misal ketika kita membuat aplikasi toko online, kita akan membuat tabel barang, tabel pelanggan, tabel penjual, dan lain-lain
+- Sebelum kita bisa memasukkan data ke tabel, kita wajib terlebih dahulu membuat tabelnya terlebih dahulu
+- Dan tiap tabel yang kita buat, wajib ditentukan kolom-kolom nya, dan tipe data tiap kolom nya
+- Kita juga bisa mengubah tabel yang sudah terlanjur dibuat, seperti menambah kolom baru, mengubah kolom yang sudah ada, atau menghapus kolom
+
+## Melihat Table
+```sql
+\dt -- khusus psql
+select * from pg_tables where schemaname='public'; -- query untuk melihat semua table yang ada/public di database yang di gunakan
+```
+
+## Membuat Table
+```sql
+create table barang ( -- query membuat table dan field columnya
+    kode int,
+    name varchar(100),
+    harga int,
+    jumlah int
+);
+```
+
+## Melihat Struktur Table
+```sql
+\d nama_tabel -- khusus psql
+```
+
+
 
 
 
