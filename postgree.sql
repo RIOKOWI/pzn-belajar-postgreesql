@@ -27,3 +27,27 @@ alter table barang -- rename column harus pisah dengan query yang lain
 truncate barang; -- drop table barang dan otomatis membuat tabel baru yang sama, yang mengakibatkan data dalam tabel hilang karna di buat baru
 
 drop table barang; -- menghapus tabel barang
+
+create table products ( -- query membuat table beserta column/fieldnya
+    id varchar(10) not null,
+    name varchar(100) not null,
+    description text,
+    price int not null,
+    quantity int not null default 0,
+    created_at timestamp not null default current_timestamp
+);
+
+-- query memasukan data ke dalam field di table products
+insert into products(id, name, price, quantity) -- tanpa field description & default timestamp
+values('1', 'Hihu', 10000, 10);
+
+insert into products(id, name, description, price, quantity) -- pake description
+values('2', 'Siwit', 'ambal', 1000, 100);
+
+insert into products(id, name, description, price, quantity)
+-- query memasukan banyak data sekaligus
+values('3', 'dongle', '*****', 100000, 10),
+      ('4', 'gufron', 'inama', 1000000000, 1),
+      ('5', 'syududu', 'keprok', 10000, 5)
+
+select * from products; -- lihat semua data di dalam tabel products

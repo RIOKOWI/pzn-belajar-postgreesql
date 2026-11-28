@@ -257,6 +257,46 @@ TRUNCATE nama_tabel;
 DROP TABLE nama_tabel;
 ```
 
+---
+
+# Insert Data
+## Insert Data
+- Sebelum kita meng memasukkan data kedalam tabel, tabel harus dibuat terlebih dahulu
+- Kita bisa menyebutkan kolom mana yang ingin kita isi, jika kita tidak menyebutkan kolom nya, artinya kolom tersebut tidak akan kita isi, dan secara otomatis kolom yang tidak kita isi, nilainya akan NULL, kecuali memiliki DEFAULT VALUE
+- Untuk memasukkan data kedalam tabel, kita bisa menggunakan perintah SQL yang bernama INSERT
+
+## Membuat Tabel Produk
+```sql
+create table products ( -- query membuat table beserta column/fieldnya
+    id varchar(10) not null,
+    name varchar(100) not null,
+    description text,
+    price int not null,
+    quantity int not null default 0,
+    created_at timestamp not null default current_timestamp
+);
+```
+
+## Memasukkan Data
+```sql
+-- query memasukan data ke dalam field di table products
+insert into products(id, name, price, quantity) -- tanpa field description & default timestamp
+values('1', 'Hihu', 10000, 10);
+
+insert into products(id, name, description, price, quantity) -- pake description
+values('2', 'Siwit', 'ambal', 1000, 100);
+```
+
+## Memasukkan Beberapa Data Sekaligus
+```sql
+insert into products(id, name, description, price, quantity)
+-- query memasukan banyak data sekaligus
+values('3', 'dongle', '*****', 100000, 10),
+      ('4', 'gufron', 'inama', 1000000000, 1),
+      ('5', 'syududu', 'keprok', 10000, 5)
+```
+
+---
 
 
 
