@@ -298,6 +298,24 @@ values('3', 'dongle', '*****', 100000, 10),
 
 ---
 
+# Select Data
+## Select Data
+- Untuk mengambil data di tabel, kita bisa menggunakan SQL dengan kata kunci SELECT
+- SELECT bisa digunakan untuk mengambil semua kolom yang ada di tabel, atau sebagian kolom saja
+- Jika kita ingin mengambil semua kolom, kita bisa gunakan karakter * (bintang)
+- Jika kita hanya ingin mengambil beberapa kolom saja, kita bisa sebutkan nama-nama kolom yang ingin kita ambil datanya
+
+## Mengambil Data
+```sql
+select * from products; -- lihat semua data di dalam tabel products
+
+select id, name, price, quantity from products; -- best practice jika data nya sudah banyak/mengambil data beberapa field yang hanya ingin kita lihat
+```
+
+---
+
+
+
 
 
 

@@ -51,3 +51,5 @@ values('3', 'dongle', '*****', 100000, 10),
       ('5', 'syududu', 'keprok', 10000, 5)
 
 select * from products; -- lihat semua data di dalam tabel products
+
+select id, name, price, quantity from products; -- best practice jika data nya sudah banyak/mengambil data beberapa field yang hanya ingin kita lihat
