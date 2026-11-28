@@ -448,6 +448,122 @@ from products as p; -- dari tabel products alias p
 
 ---
 
+# Where Operator
+## Where Operator
+- Sebelumnya di materi where clause kita sudah menggunakan operator = (sama dengan)
+- Sebenarnya sangat banyak sekali operator yang bisa kita gunakan ketika menggunakan where clause
+- Sekarang kita akan bahas satu per satu
+
+## Operator Perbandingan
+| Operator   | Keterangan                   |
+| ---------- | ---------------------------- |
+| =          | Sama dengan                  |
+| <> atau != | Tidak sama dengan            |
+| <          | Kurang dari                  |
+| <=         | Kurang dari atau sama dengan |
+| >          | Lebih dari                   |
+| >=         | Lebih dari atau sama dengan  |
+
+## Mencari Data dengan Operator Perbandingan
+```sql
+
+-- query menampilkan data lebih dari
+select * from products
+where price > 10000; --  tampilkan semua data yang harganya lebih dari 10000
+
+select * from products
+where category != 'Lain-lain'; --  tampilkan semua data yang category nya bukan 'Lain-lain'
+```
+
+## AND dan OR Operator
+- Kadang kita ingin mencari data dengan beberapa gabungan kondisi, kita bisa menggunakan operator AND dan OR
+- AND dan OR digunakan untuk menggabungkan beberapa dua operator
+
+
+## Hasil Operator AND 
+| Hasil Operator 1 | Operator | Hasil Operator 2 | Hasil Akhir |
+| ---------------- | -------- | ---------------- | ----------- |
+| Benar            | AND      | Benar            | Benar       |
+| Salah            | AND      | Benar            | Salah       |
+| Benar            | AND      | Salah            | Salah       |
+| Salah            | AND      | Salah            | Salah       |
+
+## Mencari Data dengan Operator AND
+```sql
+
+```
+
+## Hasil Operator OR 
+| Hasil Operator 1 | Operator | Hasil Operator 2 | Hasil Akhir |
+| ---------------- | -------- | ---------------- | ----------- |
+| Benar            | OR       | Benar            | Benar       |
+| Salah            | OR       | Benar            | Benar       |
+| Benar            | OR       | Salah            | Benar       |
+| Salah            | OR       | Salah            | Salah       |
+
+## Mencari Data dengan Operator OR
+```sql
+
+```
+
+## Prioritas dengan Kurung ()
+```sql
+
+```
+
+## LIKE Operator
+- LIKE operator adalah operator yang bisa kita gunakan untuk mencari sebagian data dalam String
+- Ini cocok sekali ketika kita hanya ingin mencari sebagian kata dalam String
+- Namun perlu diingat, operasi LIKE itu sangat lambat, oleh karena itu, tidak disarankan jika datanya sudah terlalu besar di tabel
+- Operasi LIKE case sensitive, jadi huruf besar dan kecil juga berpengaruh, jika kita ingin tidak case sensitive, bisa menggunakan ILIKE
+
+
+## Hasil Operator LIKE
+| LIKE Operator | Hasil                   |
+| ------------- | ----------------------- |
+| LIKE 'b%'     | String dengan awalan b  |
+| LIKE '%a'     | String dengan akhiran a |
+| LIKE '%eko%'  | String berisi eko       |
+| NOT LIKE      | Tidak LIKE              |
+
+## Mencari Menggunakan LIKE Operator
+```sql
+
+```
+
+## NULL Operator
+- Untuk mencari data yang berisi NULL, kita tidak bisa menggunakan operator perbandingan = NULL.
+- Ada operator khusus untuk mencari data NULL, yaitu menggunakan NULL operator
+- IS NULL, artinya mencari yang NULL
+- IS NOT NULL, artinya mencari yang tidak NULL
+
+## Mencari Menggunakan NULL Operator
+```sql
+
+```
+
+## BETWEEN Operator
+- Kadang kita ingin mencari data yang >= dan <= secara sekaligus
+- Misal kita ingin mencari products yang harganya antara 10000 sampai 20000
+- Untuk melakukan ini, kita bisa menggunakan WHERE price >= 10000 AND price <= 20000
+- Namun ada operator BETWEEN yang bisa kita gunakan agar lebih sederhana
+- Untuk kebalikannya, kita bisa gunakan NOT BETWEEN
+
+## Mencari Menggunakan BETWEEN Operator
+```sql
+
+```
+
+## IN Operator
+- Operator IN adalah operator untuk melakukan pencarian sebuah kolom dengan beberapa nilai.
+- Misal kita ingin mencari products dengan category Makanan atau Minuman, maka kita bisa menggunakan operator IN
+- Untuk kebalikannya, kita bisa menggunakan NOT IN
+
+## Mencari Menggunakan IN Operator
+```sql
+
+```
+
 
 
 

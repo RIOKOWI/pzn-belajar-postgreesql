@@ -118,3 +118,11 @@ select p.id as code, -- id menjadi alias code
        p.price as "Harga Barang" -- price menjadi Harga Barang, gunakan "" jika ingin alias lebih dari 1 kata
 from products as p; -- dari tabel products alias p
 -- berguna untuk join table nantinya
+
+
+-- query menampilkan data lebih dari
+select * from products
+where price > 10000; --  tampilkan semua data yang harganya lebih dari 10000
+
+select * from products
+where category != 'Lain-lain'; --  tampilkan semua data yang category nya bukan 'Lain-lain'
