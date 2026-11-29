@@ -1186,6 +1186,56 @@ alter table wishlists
 delete from products where id = 1; -- jadi bisa di hapus
 ```
 
+---
+
+# Join
+## Join
+- PostgreSQL mendukung query SELECT langsung ke beberapa tabel secara sekaligus
+- Namun untuk melakukan itu, kita perlu melakukan JOIN di SQL SELECT yang kita buat
+- Untuk melakukan JOIN, kita perlu menentukan tabel mana yang merupakan referensi ke tabel lain
+- Join cocok sekali dengan foreign key, walaupun di PostgreSQL tidak ada aturan kalau JOIN harus ada foreign key
+- Join di PostgreSQL bisa dilakukan untuk lebih dari beberapa tabel
+- Tapi ingat, semakin banyak JOIN, maka proses query akan semakin berat dan lambat, jadi harap bijak ketika melakukan JOIN
+- Idealnya kita melakukan JOIN jangan lebih dari 5 tabel, karena itu bisa berdampak ke performa query yang lambat
+
+## Melakukan JOIN Table
+```sql
+-- query untuk join wislists dan producs
+select * from wishlists
+    join products on wishlists.id_product = products.id -- tampilkan data wishlist dan data product
+
+-- query join untuk menampilkan beberapa field saja
+select p.id,
+       p.name,
+       w.description
+from wishlists as w
+    join products as p on w.id_product = p.id;
+```
+
+## Membuat Relasi ke Table Customers
+```sql
+-- query membuat fk customer id
+alter table wishlists
+    add column id_customer int;
+
+alter table wishlists
+    add constraint fk_customer_id foreign key (id_customer) references customer (id);
+
+insert into wishlists(id_product, description, id_customer)
+values(6 , 'mantap coy', 1);
+```
+
+## Melakukan JOIN Multiple Table
+```sql
+-- query join multiple table
+select w.id,
+       p.name,
+       w.description,
+       c.email
+from wishlists as w
+    join products as p on w.id_product = p.id
+    join customer as c on w.id_customer = c.id;
+```
 
 
 

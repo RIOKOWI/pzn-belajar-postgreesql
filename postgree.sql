@@ -444,7 +444,9 @@ create table wishlists(
 );
 
 insert into wishlists(id_product, description)
-values('1', 'nyiwit coy')
+values('2', 'nyiwit coy'),
+      ('3', 'paan coy'),
+      ('4', 'kagak coy')
 
 delete from products where id = 1; -- gabisa di hapus/restrict karna id 1 di pake di tabel wishlist
 
@@ -461,4 +463,39 @@ alter table wishlists
 alter table wishlists
     add constraint fk_wishlist_product foreign key (id_product) references products (id)
     on delete cascade on update cascade -- data yang sedang di pake oleh foreign key bisa di hapus
+
+-- query untuk join wislists dan producs
+select * from wishlists
+    join products on wishlists.id_product = products.id -- tampilkan data wishlist dan data product
+
+-- query join untuk menampilkan beberapa field saja
+select p.id,
+       p.name,
+       w.description
+from wishlists as w
+    join products as p on w.id_product = p.id;
+
+-- query membuat fk customer id
+alter table wishlists
+    add column id_customer int;
+
+alter table wishlists
+    add constraint fk_customer_id foreign key (id_customer) references customer (id)
+    on update cascade
+
+insert into wishlists(id_product, description, id_customer)
+values(6 , 'mantap coy', 1);
+
+update wishlists
+set id_customer = 1
+where id in (2,3,4);
+
+-- query join multiple table
+select w.id,
+       p.name,
+       w.description,
+       c.email
+from wishlists as w
+    join products as p on w.id_product = p.id
+    join customer as c on w.id_customer = c.id;
 
