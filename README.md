@@ -901,6 +901,82 @@ from products
 group by category
 having count(id) > 1; -- kalau per kategori produk nya tidak lebih dari 1 gak usah di tampilin
 ```
+---
+
+# Constraint
+## Constraint
+- Unique constraint adalah constraint yang memastikan bahwa data kita tetap unique
+- Jika kita mencoba memasukkan data yang duplikat, maka PostgreSQL akan menolak data tersebut
+
+## Membuat Table dengan Unique Constraint
+```sql
+-- query add constraint
+create table customer(
+    id serial not null,
+    email varchar(100) not null,
+    first_name varchar(100) not null,
+    last_name varchar(100) not null,
+    primary key(id),
+    constraint unique_email unique (email) -- email tidak boleh ada yang sama 1 sama lain
+)
+
+insert into customer(email, first_name, last_name)
+values('riogiw@gmail.com', 'rio', 'achyar');
+
+insert into customer(email, first_name, last_name)
+values('riogiw@gmail.com', 'res', 'bob'); -- insert di tolak karna email sama
+```
+
+## Menambah/Menghapus Unique Constraint
+```sql
+-- query hapus constraint dalam table
+alter table customer
+    drop constraint unique_email;
+
+-- query tambah constraint ke field email
+alter table customer
+    add constraint unique_email unique (email)
+```
+
+## Check Constraint
+- Check constraint adalah constraint yang bisa kita tambahkan kondisi pengecekannya
+- Ini cocok untuk mengecek data sebelum dimasukkan ke dalam database
+- Misal kita ingin memastikan bahwa harga harus diatas 1000 misal
+- Maka kita bisa menggunakan check constraint
+
+## Membuat Table dengan Check Constraint
+```sql
+create table products ( -- query membuat table beserta column/fieldnya
+    id serial not null,
+    name varchar(100) not null,
+    description text,
+    price int not null,
+    quantity int not null default 0,
+    created_at timestamp not null default current_timestamp,
+    primary key (id),
+    constraint price_check check (price >= 1000) -- constraint untuk check harga jika >= 1000 baru boleh di insert
+);
+
+
+insert into products(name, price, quantity)
+values('Hihu', 1000, 10); -- masih bisa di insert karna >= 1000
+
+insert into products(name, price, quantity)
+values('Bob', 990, 10); -- gak bisa di insert karna < 1000
+```
+
+## Menambah/Menghapus Check Constraint
+```sql
+-- query untuk hapus check constraint di dalam table
+alter table products
+    drop constraint price_check;
+
+-- query untuk menambah check constraint
+alter table products
+    add constraint price_check check (price >= 1000);
+```
+
+---
 
 
 
