@@ -228,3 +228,23 @@ select currval(pg_get_serial_sequence('admin', 'id')); -- tampilkan currentvalue
 -- simple
 select currval('admin_id_seq'); -- tampilkan currentvalue('namatable_namacolumn_squence')
 -- namatable_namacolumn_squence untuk melihat itu lihat dengan \d admin di psql
+
+-- membuat sequence
+create sequence exam_seq;
+
+-- menggunakan sequence
+select nextval('exam_seq'); -- setiap di gunakan value nya bertambah terus
+
+-- melihat data terakhir sequence
+select currval('exam_seq');
+
+
+-- buat auto increment sequence
+create sequence admin_id_seq;
+
+create table admin(
+    id not null default nextval('admin_id_seq'), -- query/kode sebenarnya dari implementasi serial
+    first_name varchar(100),
+    last_name varchar(100),
+    primary key (id)
+)

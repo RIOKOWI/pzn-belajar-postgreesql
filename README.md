@@ -724,6 +724,44 @@ select currval('admin_id_seq'); -- tampilkan currentvalue('namatable_namacolumn_
 -- namatable_namacolumn_squence untuk melihat itu lihat dengan \d admin di psql
 ```
 
+---
+
+# Sequence
+## Sequence
+- Saat kita menggunakan tipe data SERIAL, sebenarnya dibelakangnya, PostgreSQL menggunakan Sequence
+- Sequence adalah fitur dimana kita bisa membuat function auto increment
+- Saat menggunakan tipe data SERIAL pada Primary Key, secara otomatis PostgreSQL akan membuat Sequence, dan memanggil function sequence nya sebagai default value untuk Primary Key nya
+
+## Kode : Membuat Sequence
+```sql
+-- membuat sequence
+create sequence exam_seq;
+
+-- menggunakan sequence
+select nextval('exam_seq'); -- setiap di gunakan value nya bertambah terus
+
+-- melihat data terakhir sequence
+select currval('exam_seq');
+```
+
+## Kode : Sequence dari Serial
+```sql
+-- buat auto increment sequence
+create sequence admin_id_seq;
+
+create table admin(
+    id not null default nextval('admin_id_seq'), -- query/kode sebenarnya dari implementasi serial
+    first_name varchar(100),
+    last_name varchar(100),
+    primary key (id)
+)
+```
+
+## Melihat Semua Sequence
+```
+\ds
+```
+
 
 
 
