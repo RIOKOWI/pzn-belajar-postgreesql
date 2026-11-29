@@ -599,9 +599,36 @@ select * from products
 order by price asc, id desc -- tmpilkan products dari harga yang paling murah dengan id yang paling baru
 ```
 
+---
 
+# Limit Clause
+## Limit Clause
+- Mengambil seluruh data di tabel bukanlah pilihan bijak, apalagi jika datanya sudah banyak sekali
+- Kita bisa membatasi jumlah data yang diambil dalam SQL SELECT dengan LIMIT clause
+- Selain membatasi jumlah data, kita juga bisa meng-skip sejumlah data yang tidak ingin kita lihat
+- LIMIT biasanya digunakan saat melakukan paging di aplikasi kita, dengan kombinasi OFFSET
 
+## Membatasi Hasil Query
+```sql
+-- query limit clause
+select * from products
+where price > 5000
+order by price asc
+limit 2;
+-- tampilkan 2 data terbaru dengan harga lebih dari 5000 saja
+```
 
+## Skip Hasil Query
+```sql
+-- query limit + offset
+select * from products
+where price > 0
+order by price asc
+limit 2 offset 2;
+-- skip 2 data pertama & tampilkan 2 data selanjutnya dengan harga lebih dari 0 saja
+```
+
+---
 
 
 Contoh di file :
