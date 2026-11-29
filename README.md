@@ -630,6 +630,18 @@ limit 2 offset 2;
 
 ---
 
+# Select Distinct Data
+## Select Distinct Data
+- Saat melakukan query dengan SELECT, kadang kita mendapatkan data yang duplikat
+- Misal kita ingin melihat semua kategori di tabel products, maka otomatis hasil query SELECT akan duplikat, karena banyak sekali produk dengan kategori yang sama
+- Jika kita ingin menghilangkan data-data duplikat tersebut , kita bisa menggunakan SELECT dengan tambahan DISTINCT sebelum nama kolom nya
+
+## Menghilangkan Data Duplikat
+```sql
+-- query select distinct
+select distinct category from products; -- query untuk memfilter duplikat data
+```
+
 
 Contoh di file :
 - [postgree.sql](postgree.sql)
