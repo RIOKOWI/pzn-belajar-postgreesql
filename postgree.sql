@@ -432,3 +432,33 @@ where description @@ to_tsquery('!ambal') -- yang gak ada kata ambal nya
 
 select * from products
 where description @@ to_tsquery('''gerah banget''') -- gabungan 2 kata yang berdekatan
+
+
+-- query membuat foreign key
+create table wishlists(
+    id serial not null,
+    id_product int not null, -- pastikan tipe data nya sama dengan field reference
+    description text,
+    primary key (id),
+    constraint fk_wishlist_product foreign key (id_product) references products (id) -- buat constraint untuk set foreign key id_product dari tabel products & field id
+);
+
+insert into wishlists(id_product, description)
+values('1', 'nyiwit coy')
+
+delete from products where id = 1; -- gabisa di hapus/restrict karna id 1 di pake di tabel wishlist
+
+-- query hapus constraint
+alter table wishlists
+    drop constraint fk_wishlist_product;
+
+-- add constraint
+alter table wishlists
+    add constraint fk_wishlist_product foreign key (id_product) references products (id)
+
+
+-- ubah behaviour
+alter table wishlists
+    add constraint fk_wishlist_product foreign key (id_product) references products (id)
+    on delete cascade on update cascade -- data yang sedang di pake oleh foreign key bisa di hapus
+

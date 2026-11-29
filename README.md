@@ -1112,6 +1112,81 @@ where description @@ to_tsquery('''gerah banget''') -- gabungan 2 kata yang berd
 
 ---
 
+# Table Relationship
+## Table Relationship
+- Dalam Relational DBMS, salah satu fitur andalan nya adalah table relationship. Yaitu relasi antar tabel
+- Kita bisa melakukan relasi dari satu tabel ke tabel lain.
+- Dalam kehidupan nyata pun pasti kita akan sering membuat relasi antar tabel
+- Misal, saat kita membuat aplikasi penjualan, di laporan penjualan pasti ada data barang. Jika di tabel artinya tabel penjualan akan berelasi dengan tabel barang
+- Misal dalam aplikasi kampus, tabel mahasiswa akan berelasi dengan tabel mata kuliah, dan tabel dosen
+- Dan lain-lain
+
+## Foreign Key
+- Saat membuat relasi tabel, biasanya kita akan membuat sebuah kolom sebagai referensi ke tabel lainnya
+- Misal saat kita membuat tabel penjualan, di dalam tabel penjualan, kita akan menambahkan kolom id_produk sebagai referensi ke tabel produk, yang berisi primary key di tabel produk
+- Kolom referensi ini di PostgreSQL dinamakan Foreign Key
+- Kita bisa menambah satu satu lebih foreign key ke dalam sebuah tabel
+- Membuat foreign key sama seperti membuat kolom biasanya, hanya saja kita perlu memberi tahu PostgreSQL bahwa itu adalah foreign key ke tabel lain
+
+## Membuat Table dengan Foreign Key
+```sql
+-- query membuat foreign key
+create table wishlists(
+    id serial not null,
+    id_product int not null, -- pastikan tipe data nya sama dengan field reference
+    description text,
+    primary key (id),
+    constraint fk_wishlist_product foreign key (id_product) references products (id) -- buat constraint untuk set foreign key id_product dari tabel products & field id
+);
+```
+
+## Menambah/Menghapus Foreign Key
+```sql
+-- query hapus constraint
+alter table wishlists
+    drop constraint fk_wishlist_product;
+
+-- add constraint
+alter table wishlists
+    add constraint fk_wishlist_product foreign key (id_product) references products (id)
+```
+
+## Keuntungan Menggunakan Foreign Key
+- Foreign key memastikan bahwa data yang kita masukkan ke kolom tersebut harus tersedia di tabel reference nya
+- Selain itu saat kita menghapus data di tabel reference, PostgreSQL akan mengecek apakah id nya digunakan di foreign key di tabel lain, jika digunakan, maka secara otomatis PostgreSQL akan menolak proses delete data di tabel reference tersebut
+
+
+## Ketika Menghapus Data Berelasi
+- Seperti yang sebelumnya dibahas, ketika kita menghapus data yang berelasi, maka secara otomatis PostgreSQL akan menolak operasi delete tersebut
+- Kita bisa mengubah fitur ini jika kita mau, ada banyak hal yang bisa dilakukan ketika data berelasi dihapus, defaultnya memang akan ditolak (RESTRICT)
+
+## Behavior Foreign Key
+| Behavior    | ON DELETE                 | ON UPDATE                 |
+| ----------- | ------------------------- | ------------------------- |
+| RESTRICT    | Ditolak                   | Ditolak                   |
+| CASCADE     | Data akan dihapus         | Data akan ikut diubah     |
+| NO ACTION   | Data dibiarkan            | Data dibiarkan            |
+| SET NULL    | Diubah jadi NULL          | Diubah jadi NULL          |
+| SET DEFAULT | Diubah jadi Default Value | Diubah jadi Default Value |
+
+- rekomen agar tetap pake restrict agar data nya konsisten
+
+## Mengubah Behavior Menghapus Relasi
+```sql
+insert into wishlists(id_product, description)
+values('1', 'nyiwit coy')
+
+delete from products where id = 1; -- gabisa di hapus/restrict karna id 1 di pake di tabel wishlist
+
+-- ubah behaviour
+alter table wishlists
+    add constraint fk_wishlist_product foreign key (id_product) references products (id)
+    on delete cascade on update cascade -- data yang sedang di pake oleh foreign key bisa di hapus
+
+delete from products where id = 1; -- jadi bisa di hapus
+```
+
+
 
 
 
