@@ -1237,7 +1237,40 @@ from wishlists as w
     join customer as c on w.id_customer = c.id;
 ```
 
+---
 
+# One to One Relationship
+## Jenis-Jenis Relasi Tabel
+- Sekarang kita sudah tau untuk melakukan relasi antar tabel, kita bisa menggunakan FOREIGN KEY
+- Dan untuk melakukan SELECT beberapa tabel, kita bisa menggunakan JOIN
+- Dalam konsep relasi, ada banyak jenis-jenis relasi antar tabel
+- Sekarang kita akan bahas dari yang pertama yaitu One to One relationship
+
+## One to One Relationship
+- One to One relationship adalah relasi antar tabel yang paling sederhana
+- Artinya tiap data di sebuah tabel hanya boleh berelasi ke maksimal 1 data di tabel lainnya
+- Tidak boleh ada relasi lebih dari 1 data
+- Contoh misal, kita membuat aplikasi toko online yang terdapat fitur wallet, dan 1 customer, cuma boleh punya 1 wallet
+
+## Diagram One to One Relationship
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47068_0_70#slide=id.ga851a47068_0_70](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47068_0_70#slide=id.ga851a47068_0_70)
+
+## Membuat One to One Relationship
+- Cara membuat One to One relationship cukup mudah
+- Kita bisa membuat kolom foreign key, lalu set kolom tersebut menggunakan UNIQUE KEY, hal ini dapat mencegah terjadi data di kolom tersebut agar tidak duplikat
+- Atau cara lainnya, kita bisa membuat tabel dengan primary key yang sama, sehingga tidak butuh lagi kolom untuk FOREIGN KEY
+
+## Membuat Table Wallet
+```sql
+-- query create table one to one
+create table wallet(
+    id serial not null,
+    id_customer int not null,
+    balance bigint not null,
+        constraint unique_customer unique (id_customer), -- one to one, 1 wallet hanya boleh :
+        constraint fk_customer_id foreign key (id_customer) references customer(id) -- dimiliki oleh 1 customer
+)
+```
 
 
 

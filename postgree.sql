@@ -499,3 +499,12 @@ from wishlists as w
     join products as p on w.id_product = p.id
     join customer as c on w.id_customer = c.id;
 
+
+-- query create table one to one
+create table wallet(
+    id serial not null,
+    id_customer int not null,
+    balance bigint not null,
+        constraint unique_customer unique (id_customer), -- one to one, 1 wallet hanya boleh :
+        constraint fk_customer_id foreign key (id_customer) references customer(id) -- dimiliki oleh 1 customer
+)
