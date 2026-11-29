@@ -793,6 +793,55 @@ select id,
 from products;`
 ```
 
+--- 
+
+# Flow Control Function
+## Flow Control Function
+- PostgreSQL memiliki fitur flow control function
+- Ini mirip IF ELSE di bahasa pemrograman
+- Tapi ingat, fitur ini tidak se kompleks yang dimiliki bahasa pemrograman
+- [https://www.postgresql.org/docs/current/functions-conditional.html](https://www.postgresql.org/docs/current/functions-conditional.html)
+
+## Menggunakan Control Flow CASE 
+```sql
+-- query flow control mirip if else
+select id, -- pilih id
+    case category -- category sebagai case
+        when 'Makanan' then 'Enaknyooooo' -- ketika value yang ada lalu ubah dengan value baru
+        when 'Minuman' then 'Segernyooooo' -- ketika value yang ada lalu ubah dengan value baru
+        else 'Cuih' -- ketika value yang ada lalu ubah dengan value baru
+    end as ucapin -- akhiri dengan alias ucapin
+from products
+```
+
+## Menggunakan Operator
+```sql
+-- flow control + operator perbandingan
+select id, name, price,
+    case
+        when price <= 1000 then 'Murah'
+        when price <= 10000 then 'Mahal'
+        else 'Mahal Banget'
+    end as indic
+from products;
+```
+
+## Menggunakan Control Flow Check Null
+```sql
+-- flow control + null check
+select id, name,
+    case
+        when description is null then 'Kosong'
+        else 'Ada'
+    end as "Ada gak?"
+from products
+```
+
+---
+
+
+
+
 
 
 

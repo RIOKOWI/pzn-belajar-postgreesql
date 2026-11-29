@@ -259,3 +259,30 @@ select id,
        extract(year from created_at) as year, 
        extract(month from created_at) as month
 from products;
+
+
+-- query flow control mirip if else
+select id, category, -- pilih id & category
+    case category -- category sebagai case
+        when 'Makanan' then 'Enaknyooooo' -- ketika value yang ada lalu ubah dengan value baru
+        when 'Minuman' then 'Segernyooooo' -- ketika value yang ada lalu ubah dengan value baru
+        else 'Cuih' -- ketika value yang ada lalu ubah dengan value baru
+    end as ucapin -- akhiri dengan alias ucapin
+from products
+
+-- flow control + operator perbandingan
+select id, name, price,
+    case
+        when price <= 1000 then 'Murah'
+        when price <= 10000 then 'Mahal'
+        else 'Mahal Banget'
+    end as indic
+from products;
+
+-- flow control + null check
+select id, name,
+    case
+        when description is null then 'Kosong'
+        else 'Ada'
+    end as "Ada gak?"
+from products
