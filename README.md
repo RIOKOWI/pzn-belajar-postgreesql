@@ -641,6 +641,57 @@ limit 2 offset 2;
 -- query select distinct
 select distinct category from products; -- query untuk memfilter duplikat data
 ```
+---
+
+# Numeric Function
+## Numeric Function
+- PostgreSQL memiliki banyak sekali fitur untuk manipulasi data angka
+- Hal ini memudahkan kita untuk memanipulasi data angka
+- Secara garis besar, fitur ini dibagi menjadi dua, Arithmetic Operator dan Mathematical Function
+
+## Arithmetic Operator
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.gb0610ef87c_0_0#slide=id.gb0610ef87c_0_0](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.gb0610ef87c_0_0#slide=id.gb0610ef87c_0_0)
+
+
+## Menggunakan Arithmetic Operator
+```sql
+-- query operator aritmathic
+select 10 + 10 as hasil; -- contoh
+
+select id,
+       name,
+       price / 1000 as price_in_k -- bagi 1000 value price untuk menampilkan harga by k
+from products;
+```
+
+## Mathematical Function
+- Selain arithmetic operator, ada juga mathematical function
+- Ini adalah kumpulan function yang terdapat di PostgreSQL yang bisa kita gunakan sebagai fungsi-fungsi matematika
+- Ada banyak sekali, dan tidak bisa kita bahas semua
+- [https://www.postgresql.org/docs/15/functions-math.html](https://www.postgresql.org/docs/15/functions-math.html)
+
+## Menggunakan Mathematical Function
+```sql
+-- query mathematical func
+select pi(); -- 3.141592653589793
+
+select power(5, 2); -- perpangkatan 5 pangkat 2 = 25
+
+select sin(10), cos(10), tan(10); -- 0.5440211108893698	-0.8390715290764524	0.6483608274590866
+
+select id,
+       name,
+       power(quantity, 2) as power_quantity -- jumlah quantity di pangkatkan 2
+from products;
+```
+
+---
+
+
+
+
+
+
 
 
 Contoh di file :

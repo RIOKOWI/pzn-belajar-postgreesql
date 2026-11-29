@@ -185,3 +185,23 @@ limit 2 offset 2;
 
 -- query select distinct
 select distinct category from products; -- query untuk memfilter duplikat data
+
+-- query operator aritmathic
+select 10 + 10 as hasil; -- contoh
+
+select id,
+       name,
+       price / 1000 as price_in_k -- bagi 1000 value price untuk menampilkan harga by k
+from products;
+
+-- query mathematical func
+select pi(); -- 3.141592653589793
+
+select power(5, 2); -- perpangkatan 5 pangkat 2 = 25
+
+select sin(10), cos(10), tan(10); -- 0.5440211108893698	-0.8390715290764524	0.6483608274590866
+
+select id,
+       name,
+       power(quantity, 2) as power_quantity -- jumlah quantity di pangkatkan 2
+from products;
