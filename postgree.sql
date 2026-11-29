@@ -369,3 +369,33 @@ alter table products
 -- query untuk menambah check constraint
 alter table products
     add constraint price_check check (price >= 1000);
+alter table products
+    add constraint qty_check check (quantity >= 0);
+
+
+-- create table yang fieldnya otomatis sudah dibuatin indexnya
+create table sellers(
+    id serial not null,
+    name varchar(100) not null,
+    email varchar(100) not null,
+    primary key (id), -- otomatis dibuatin index
+    constraint email_unique unique (email) -- juga otomatis dibuatin index
+)
+
+insert into sellers(name, email)
+values('Rio achyar', 'rio@gmail.com'),
+      ('Resbob', 'bob@gmail.com'),
+      ('Bigmo', 'mo@gmail.com'),
+      ('Coki', 'coi@gmail.com')
+
+select * from sellers where id = 1; -- ini search menggunakan index
+select * from sellers where id = 1 or email = 'bob@gmail.com'; -- ini bukan menggunakan index karna indexnya gak dibuat kombinasi tetapi 1 per 1
+
+
+-- query membuat index ke dalam field
+create index id_name_index on sellers (id, name); -- membuat index dengan kombinasi field id dan name
+
+select * from sellers where id = 1 or name = 'Coki'; -- nah ini baru search dengn index tetapi kecepatan nya baru ngaruh kalo datanya udah banyak
+
+-- query hapus index
+drop index id_name_index;

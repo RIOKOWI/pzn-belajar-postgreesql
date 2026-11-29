@@ -979,7 +979,66 @@ alter table products
 ---
 
 
+# Index
+## Index
+- Secara default, PostgreSQL akan menyimpan data di dalam disk seperti tabel biasanya
+- Hal ini menyebabkan, ketika kita mencari data, maka PostgreSQL akan melakukan pencarian dari baris pertama sampai terakhir, yang artinya semakin banyak datanya, maka akan semakin lambat proses pencarian datanya
+- Kita bisa ubah cara PostgreSQL menyimpan data pada kolom, agar mudah dicari, yaitu menggunakan Index
+- Saat kita membuat index, PostgreSQL akan menyimpan data dalam struktur data B-Tree : [https://en.wikipedia.org/wiki/B-tree](https://en.wikipedia.org/wiki/B-tree)
+- Tidak hanya akan mempermudah kita saat melakukan pencarian, index juga akan mempermudah kita ketika melakukan pengurutan menggunakan ORDER BY
 
+## Cara Kerja Index
+- Kita bisa membuat lebih dari satu index di table, dan setiap kita membuat index, kita bisa membuat index untuk beberapa kolom sekaligus
+- Misal kita membuat index
+(col1, col2, col3)
+- Artinya kita punya kemampuan untuk mencari lebih menggunakan index untuk kombinasi query di (col1), (col1, col2) dan (col1, col2, col3)
+
+## Efek Samping Membuat Index
+- Index mungkin akan mempercepat untuk proses pencarian dan query data
+- Namun, saat kita membuat index, artinya PostgreSQL akan melakukan proses update data di index tiap kali kita menambah, mengubah atau menghapus data di table
+- Artinya Index membuat proses pencarian dan query lebih cepat, tapi memperlambat proses manipulasi data (insert, update dan delete)
+- Oleh karena itu, kita harus bijak saat membuat index
+
+## Tidak Perlu Index
+- Saat kita membuat PRIMARY KEY dan UNIQUE constraint, kita tidak perlu menambahkan lagi index
+- Hal ini dikarenakan PostgreSQL secara otomatis akan menambahkan index pada kolom PRIMARY KEY dan UNIQUE constraint
+
+## Membuat Table
+```sql
+-- create table yang fieldnya otomatis sudah dibuatin indexnya
+create table sellers(
+    id serial not null,
+    name varchar(100) not null,
+    email varchar(100) not null,
+    primary key (id), -- otomatis dibuatin index
+    constraint email_unique unique (email) -- juga otomatis dibuatin index
+)
+
+
+insert into sellers(name, email)
+values('Rio achyar', 'rio@gmail.com'),
+      ('Resbob', 'bob@gmail.com'),
+      ('Bigmo', 'mo@gmail.com'),
+      ('Coki', 'coi@gmail.com')
+
+select * from sellers where id = 1; -- ini search menggunakan index
+select * from sellers where id = 1 or email = 'bob@gmail.com'; -- ini bukan menggunakan index karna indexnya gak dibuat kombinasi tetapi 1 per 1
+```
+
+## Menambah/Menghapus Index
+```sql
+-- query membuat index ke dalam field
+create index id_name_index on sellers (id, name); -- membuat index dengan kombinasi field id dan name
+
+select * from sellers where id = 1 or name = 'Coki'; -- nah ini baru search dengn index tetapi kecepatan nya baru ngaruh kalo datanya udah banyak
+
+-- query hapus index
+drop index id_name_index;
+```
+
+*note: bijak dalam menggunakan index, semakin banyak index proses insert & update data semakin lambat
+
+---
 
 
 
