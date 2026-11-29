@@ -50,6 +50,9 @@ values('3', 'dongle', '*****', 100000, 10),
       ('4', 'gufron', 'inama', 1000000000, 1),
       ('5', 'syududu', 'keprok', 10000, 5)
 
+insert into products(id, name, description, price, quantity) -- pake description
+values('6', 'Nono', 'gerah banget', 1000, 100);
+
 select * from products; -- lihat semua data di dalam tabel products
 
 select id, name, price, quantity from products; -- best practice jika data nya sudah banyak/mengambil data beberapa field yang hanya ingin kita lihat
@@ -399,3 +402,33 @@ select * from sellers where id = 1 or name = 'Coki'; -- nah ini baru search deng
 
 -- query hapus index
 drop index id_name_index;
+
+
+-- query search func bawaan postgre
+select * from products
+where to_tsvector(name) @@ to_tsquery('syududu'); -- masih lambat juga karna gak bikin index
+
+
+select cfgname from pg_ts_config; -- cek bahasa yang tersedia
+
+-- query membuat index full text search menggunakn bahasa indonesia
+create index index_name_products on products using gin (to_tsvector('indonesian', name));
+create index index_desc_products on products using gin (to_tsvector('indonesian', description));
+
+-- query hapus index full text search
+drop index index_name_products;
+
+
+-- query untuk full text search index
+select * from products
+where name @@ to_tsquery('gufron'); -- gausah pake to_tsvector() lagi
+
+select * from products
+where description @@ to_tsquery('ambal')
+
+-- query denga operator
+select * from products
+where description @@ to_tsquery('!ambal') -- yang gak ada kata ambal nya
+
+select * from products
+where description @@ to_tsquery('''gerah banget''') -- gabungan 2 kata yang berdekatan
