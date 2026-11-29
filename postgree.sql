@@ -248,3 +248,8 @@ create table admin(
     last_name varchar(100),
     primary key (id)
 )
+
+
+-- query string function
+select id, upper(name) as nama_kapital, length(name) as panjang_nama, upper(description) as desc_kapital
+from products

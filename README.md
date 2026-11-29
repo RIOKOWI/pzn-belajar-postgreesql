@@ -762,6 +762,22 @@ create table admin(
 \ds
 ```
 
+---
+
+# String Function
+## String Function
+- Sama seperti number, di PostgreSQL juga banyak menyediakan function untuk tipe data String
+- Ada banyak sekali function-function yang bisa kita gunakan
+- [https://www.postgresql.org/docs/15/functions-string.html](https://www.postgresql.org/docs/15/functions-string.html)
+
+## Menggunakan String Function
+```sql
+-- query string function
+select id, upper(name) as nama_kapital, length(name) as panjang_nama, upper(description) as desc_kapital
+from products
+```
+
+
 
 
 
