@@ -1331,6 +1331,105 @@ from products as p
 ---
 
 
+# Many to Many Relationship
+## Many to Many Relationship
+- Many to Many adalah table relationship yang paling kompleks, dan kadang membingungkan untuk pemula
+- Many to Many adalah relasi dimana ada relasi antara 2 tabel dimana table pertama bisa punya banyak relasi di table kedua, dan table kedua pun punya banyak relasi di table pertama
+- Ini memang sedikit membingungkan, bagaimana caranya bisa relasi kebanyakan secara bolak balik, sedangkan di table kita cuma punya 1 kolom?
+- Contoh relasi many to many adalah relasi antara produk dan penjualan, dimana setiap produk bisa dijual berkali kali, dan setiap penjualan bisa untuk lebih dari satu produk
+
+## Diagram Many to Many Relationshi
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47068_0_120#slide=id.ga851a47068_0_120](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47068_0_120#slide=id.ga851a47068_0_120)
+
+## Bagaimana Implementasi Many to Many?
+- Sekarang pertanyaannya, bagaimana implementasi many to many?
+- Apakah kita harus menambahkan id_order di table products? atau id_product di table orders?
+
+## Id Product di Table Order
+- Jika kita menambahkan id_product di table orders, artinya sekarang sudah benar, bahwa 1 product bisa dijual berkali-kali
+- Namun masalahnya adalah, berarti 1 order hanya bisa membeli 1 product, karena cuma ada 1 kolom untuk id_product
+- Oke kalo gitu kita tambahkan id_product1, id_product2, dan seterusnya. Solusi ini bisa dilakukan, tapi tidak baik, artinya akan selalu ada maksimal barang yang bisa kita beli dalam satu order
+
+## Id Order di Table Product
+- Jika kita tambahkan id_order di table products, artinya sekarang 1 order bisa membeli lebih dari 1 product, oke sudah benar
+- Tapi sayangnya masalahnya terbalik sekarang, 1 product cuma bisa dijual satu kali, tidak bisa dijual berkali-kali, karena kolom id_order nya cuma 1
+- Kalupun kita tambah id_order1, id_order2 dan seterusnya di table product, tetap ada batasan maksimal nya
+- Lantas bagaimana solusinya untuk relasi many to many?
+
+## Membuat Table Relasi
+- Solusi yang biasa dilakukan jika terjadi relasi many to many adalah, biasanya kita akan menambah 1 tabel ditengahnya
+- Tabel ini bertugas sebagai jembatan untuk menggabungkan relasi many to many
+- Isi table ini akan ada id dari table pertama dan table kedua, dalam kasus ini adalah id_product dan id_order
+- Dengan demikian, kita bisa menambahkan beberapa data ke dalam tabel relasi ini, sehingga berarti satu product bisa dijual beberapa kali di dalam table order, dan satu order bisa membeli lebih dari satu product
+
+## Diagram Many to Many Relationship
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47068_0_146#slide=id.ga851a47068_0_146](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47068_0_146#slide=id.ga851a47068_0_146)
+
+## Membuat Table Order
+```sql
+-- query create many to many relationship
+create table orders(
+    id serial not null,
+    total int not null,
+    order_date timestamp not null default current_timestamp,
+    primary key(id)
+);
+```
+
+## Membuat Table Order Detail
+```sql
+create table order_details(
+    id_product int not null,
+    id_order int not null,
+    price int not null,
+    quantity int not null,
+    primary key (id_product, id_order)
+);
+```
+
+## Membuat Foreign Key
+```sql
+alter table order_details
+    add constraint fk_product_id foreign key (id_product) references products(id);
+
+alter table order_details
+    add constraint fk_order_id foreign key (id_order) references orders(id)
+```
+
+## Melihat Data Order, Detail dan Product-nya
+```sql
+insert into orders(total)
+values(1000),
+      (1000000),
+      (10000000);
+
+select * from orders;
+select * from products;
+
+insert into order_details(id_product, id_order, price, quantity)
+values(2, 1, 2000, 2),
+      (3, 1, 4000, 3),
+      (6, 1, 6000, 6);
+
+insert into order_details(id_product, id_order, price, quantity)
+values(3, 2, 27000, 2),
+      (5, 2, 47000, 3),
+      (4, 2, 67000, 6);
+
+insert into order_details(id_product, id_order, price, quantity)
+values(2, 3, 7000, 2),
+      (6, 3, 7000, 3),
+      (3, 3, 6000, 6);
+
+
+select * from orders as o
+    join order_details as od on od.id_order = o.id
+    join products as p on od.id_product = p.id
+where o.id = 1;
+```
+
+---
+
 
 
 

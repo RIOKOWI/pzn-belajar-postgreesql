@@ -566,3 +566,57 @@ select p.id,
        c.name
 from products as p
     join category as c on c.id = p.id_category
+
+
+
+-- query create many to many relationship
+create table orders(
+    id serial not null,
+    total int not null,
+    order_date timestamp not null default current_timestamp,
+    primary key(id)
+);
+
+create table order_details(
+    id_product int not null,
+    id_order int not null,
+    price int not null,
+    quantity int not null,
+    primary key (id_product, id_order)
+);
+
+
+alter table order_details
+    add constraint fk_product_id foreign key (id_product) references products(id);
+
+alter table order_details
+    add constraint fk_order_id foreign key (id_order) references orders(id)
+
+insert into orders(total)
+values(1000),
+      (1000000),
+      (10000000);
+
+select * from orders;
+select * from products;
+
+insert into order_details(id_product, id_order, price, quantity)
+values(2, 1, 2000, 2),
+      (3, 1, 4000, 3),
+      (6, 1, 6000, 6);
+
+insert into order_details(id_product, id_order, price, quantity)
+values(3, 2, 27000, 2),
+      (5, 2, 47000, 3),
+      (4, 2, 67000, 6);
+
+insert into order_details(id_product, id_order, price, quantity)
+values(2, 3, 7000, 2),
+      (6, 3, 7000, 3),
+      (3, 3, 6000, 6);
+
+
+select * from orders as o
+    join order_details as od on od.id_order = o.id
+    join products as p on od.id_product = p.id
+where o.id = 1;
