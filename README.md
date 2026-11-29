@@ -777,6 +777,23 @@ select id, upper(name) as nama_kapital, length(name) as panjang_nama, upper(desc
 from products
 ```
 
+--- 
+
+# Date and Time Functions
+## Date and Time Functions
+- PostgreSQL juga menyediakan banyak sekali function yang bisa kita gunakan untuk mengolah data tipe Date dan Time
+- [https://www.postgresql.org/docs/15/functions-datetime.html](https://www.postgresql.org/docs/15/functions-datetime.html)
+
+## Menambah Kolom Timestamp 
+```sql
+-- date time func
+select id, 
+       extract(year from created_at) as year, 
+       extract(month from created_at) as month
+from products;`
+```
+
+
 
 
 

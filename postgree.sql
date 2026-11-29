@@ -253,3 +253,9 @@ create table admin(
 -- query string function
 select id, upper(name) as nama_kapital, length(name) as panjang_nama, upper(description) as desc_kapital
 from products
+
+-- date time func
+select id, 
+       extract(year from created_at) as year, 
+       extract(month from created_at) as month
+from products;
