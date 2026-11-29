@@ -296,3 +296,21 @@ select avg(price) as "Jumlah Harga Rata Rata" from products; -- rata rata harga
 select min(price) as "Harga Murah" from products; -- harga minimal
 
 select max(price) as "Harga Mahal" from products; -- harga maximal
+
+
+-- query group by
+select category, -- pilih field category
+    count(id) as "Total Products", 
+    avg(price) as "Jumlah Harga Rata Rata",
+    min(price) as "Harga Murah",
+    max(price) as "Harga Mahal"
+from products -- dari tabel products
+group by category -- dengan grouping category 
+
+
+-- query having clause
+select category,
+    count(id) as total
+from products
+group by category
+having count(id) > 1; -- kalau per kategori produk nya tidak lebih dari 1 gak usah di tampilin

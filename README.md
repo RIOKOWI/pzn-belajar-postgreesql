@@ -857,6 +857,50 @@ select min(price) as "Harga Murah" from products; -- harga minimal
 select max(price) as "Harga Mahal" from products; -- harga maximal
 ```
 
+---
+
+# Grouping
+## Grouping
+- Kadang saat melakukan aggregate, kita ingin datanya di grouping berdasarkan kriteria tertentu
+- Misal kita ingin melihat rata-rata harga product, tapi ingin per category
+- Atau kita ingin melihat total semua product, tapi per category
+- Hal ini bisa dilakukan di PostgreSQL dengan menggunakan GROUP BY clause
+- GROUP BY clause ini hanya bisa digunakan jika kita menggunakan aggregate function
+
+## Menggunakan GROUP BY
+```sql
+-- query group by
+select category, -- pilih field category
+    count(id) as "Total Products" -- hitung jumlah data cetgory per id, lalu ganti kolom menjadi Total Products
+from products -- dari tabel products
+group by category -- dengan grouping category 
+
+
+-- query group by
+select category, -- pilih field category
+    count(id) as "Total Products", 
+    avg(price) as "Jumlah Harga Rata Rata",
+    min(price) as "Harga Murah",
+    max(price) as "Harga Mahal"
+from products -- dari tabel products
+group by category -- dengan grouping category 
+```
+
+## HAVING Clause
+- Kadang kita ingin melakukan filter terhadap data yang sudah kita grouping
+- Misal kita ingin menampilkan rata-rata harga per kategori, tapi yang harganya diatas 10.000 misalnya
+- Jika menggunakan WHERE di SELECT, hal ini tidak bisa dilakukan
+- Untuk memfilter hasil aggregate function, kita harus menggunakan HAVING clause
+
+## Menggunakan HAVING Clause
+```sql
+-- query having clause
+select category,
+    count(id) as total
+from products
+group by category
+having count(id) > 1; -- kalau per kategori produk nya tidak lebih dari 1 gak usah di tampilin
+```
 
 
 
