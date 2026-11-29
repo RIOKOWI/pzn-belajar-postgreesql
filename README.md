@@ -687,6 +687,46 @@ from products;
 
 ---
 
+# Auto Increment
+## Auto Increment
+- Kadang kita butuh angka yang berurut untuk membuat primary key, misal 1, 2, 3, dan seterusnya.
+- Untuk melakukan hal ini secara manual bukanlah hal bijak, apalagi jika aplikasi yang kita buat diakses oleh banyak orang secara bersamaan
+- PostgreSQL memiliki tipe data Number bernama SERIAL, fitur ini bisa kita gunakan untuk membuat function yang akan otomatis mengembalikan nilai yang selalu naik ketika dipanggil
+- Dengan menggunakan SERIAL, kita tidak perlu lalu memasukkan data primary key secara manual, secara otomatis nilai primary key akan naik
+
+## Membuat Tabel dengan Auto Increment
+```sql
+-- cara add auto increment
+create table admin(
+    id serial not null, -- serial = tipe data int + auto increment
+    first_name varchar(100),
+    last_name varchar(100),
+    primary key (id)
+)
+```
+
+## Memasukkan Data Tanpa Id
+```sql
+-- insert data with auto increment
+insert into admin(first_name, last_name) -- without id cuz auto inrement
+values('Rio', 'Achyar'),
+      ('Res', 'Bob'),
+      ('Big', 'Mo')
+```
+
+## Melihat Id Terakhir
+```sql
+-- melihat data id terakhir
+select currval(pg_get_serial_sequence('admin', 'id')); -- tampilkan currentvalue(ambil_serial_sequence('namatable', 'namacolumn'))
+
+-- simple
+select currval('admin_id_seq'); -- tampilkan currentvalue('namatable_namacolumn_squence')
+-- namatable_namacolumn_squence untuk melihat itu lihat dengan \d admin di psql
+```
+
+
+
+
 
 
 

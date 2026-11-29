@@ -205,3 +205,26 @@ select id,
        name,
        power(quantity, 2) as power_quantity -- jumlah quantity di pangkatkan 2
 from products;
+
+-- cara add auto increment
+create table admin(
+    id serial not null, -- serial = tipe data int + auto increment
+    first_name varchar(100),
+    last_name varchar(100),
+    primary key (id)
+)
+
+select * from admin
+
+-- insert data with auto increment
+insert into admin(first_name, last_name) -- without id cuz auto inrement
+values('Rio', 'Achyar'),
+      ('Res', 'Bob'),
+      ('Big', 'Mo')
+
+-- melihat data id terakhir
+select currval(pg_get_serial_sequence('admin', 'id')); -- tampilkan currentvalue(ambil_serial_sequence('namatable', 'namacolumn'))
+
+-- simple
+select currval('admin_id_seq'); -- tampilkan currentvalue('namatable_namacolumn_squence')
+-- namatable_namacolumn_squence untuk melihat itu lihat dengan \d admin di psql
