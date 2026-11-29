@@ -839,6 +839,23 @@ from products
 
 ---
 
+# Aggregate Function
+## Aggregate Function
+- PostgreSQL mendukung function-function untuk melakukan aggregate
+- Misal, kita ingin melihat harga paling mahal di tabel product, atau harga termurah, atau rata-rata harga produk, atau total jumlah data di tabel, dan lain-lain
+- [https://www.postgresql.org/docs/current/functions-aggregate.html](https://www.postgresql.org/docs/current/functions-aggregate.html)
+
+## Menggunakan Aggregate Function
+```sql
+-- query aggregate function
+select count(id) as "Total" from products; -- jumlah data
+
+select avg(price) as "Jumlah Harga Rata Rata" from products; -- rata rata harga
+
+select min(price) as "Harga Murah" from products; -- harga minimal
+
+select max(price) as "Harga Mahal" from products; -- harga maximal
+```
 
 
 

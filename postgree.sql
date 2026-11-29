@@ -286,3 +286,13 @@ select id, name,
         else 'Ada'
     end as "Ada gak?"
 from products
+
+
+-- query aggregate function
+select count(id) as "Total" from products; -- jumlah data
+
+select avg(price) as "Jumlah Harga Rata Rata" from products; -- rata rata harga
+
+select min(price) as "Harga Murah" from products; -- harga minimal
+
+select max(price) as "Harga Mahal" from products; -- harga maximal
