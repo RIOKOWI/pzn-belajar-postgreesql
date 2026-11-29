@@ -1273,7 +1273,62 @@ create table wallet(
 ```
 
 
+# One to Many Relationship
+## One to Many Relationship
+- One to many relationship adalah relasi antar tabel dimana satu data bisa digunakan lebih dari satu kali di tabel relasinya
+- Berbeda dengan one to one yang cuma bisa digunakan maksimal 1 kali di tabel relasinya, one to many tidak ada batasan berapa banyak data digunakan
+- Contoh relasi antar tabel categories dan products, dimana satu category bisa digunakan oleh lebih dari satu product, yang artinya relasinya nya one category to many products
+- Pembuatan relasi one to many sebenarnya sama dengan one to one, yang membedakan adalah, kita tidak perlu menggunakan UNIQUE KEY, karena datanya memang bisa berkali-kali ditambahkan di tabel relasi nya
 
+## Diagram One to Many Relationship
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47068_0_98#slide=id.ga851a47068_0_98](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47068_0_98#slide=id.ga851a47068_0_98)
+
+## Membuat Table Category
+```sql
+-- query one to many relationship
+create table category(
+    id serial not null,
+    name varchar(30) not null,
+    primary key (id)
+);
+
+insert into category(name)
+values('Makanan'),
+      ('Minuman'),
+      ('Lain-lain');
+```
+
+## Mengubah Tabel Product
+```sql
+alter table products
+    add column id_category int;
+
+alter table products
+    add constraint fk_category_id foreign key (id_category) references category(id)
+
+
+select * from products;
+
+update products
+set id_category = 1
+where id in(2,3)
+
+update products
+set id_category = 2
+where id in(4,5)
+
+update products
+set id_category = 3
+where id in(6)
+
+select p.id,
+       p.name,
+       c.name
+from products as p
+    join category as c on c.id = p.id_category
+```
+
+---
 
 
 

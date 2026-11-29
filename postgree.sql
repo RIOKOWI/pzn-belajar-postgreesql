@@ -508,3 +508,61 @@ create table wallet(
         constraint unique_customer unique (id_customer), -- one to one, 1 wallet hanya boleh :
         constraint fk_customer_id foreign key (id_customer) references customer(id) -- dimiliki oleh 1 customer
 )
+
+insert into customer(email, first_name, last_name)
+values('resbob@gmail.com', 'res', 'bob'),
+      ('bigmo@gmail.com', 'big', 'mo');
+select * from customer;
+
+insert into wallet(id_customer, balance)
+values(1, 350000),
+      (5, 1000),
+      (6, 1000000000);
+
+select * from wallet;
+
+select w.id,
+       c.first_name,
+       w.balance
+from wallet as w
+    join customer as c on w.id_customer = c.id;
+
+
+-- query one to many relationship
+create table category(
+    id serial not null,
+    name varchar(30) not null,
+    primary key (id)
+);
+
+insert into category(name)
+values('Makanan'),
+      ('Minuman'),
+      ('Lain-lain');
+
+alter table products
+    add column id_category int;
+
+alter table products
+    add constraint fk_category_id foreign key (id_category) references category(id)
+
+
+select * from products;
+
+update products
+set id_category = 1
+where id in(2,3)
+
+update products
+set id_category = 2
+where id in(4,5)
+
+update products
+set id_category = 3
+where id in(6)
+
+select p.id,
+       p.name,
+       c.name
+from products as p
+    join category as c on c.id = p.id_category
