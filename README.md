@@ -1430,6 +1430,79 @@ where o.id = 1;
 
 ---
 
+# Jenis-Jenis Join
+## Jenis-Jenis Join
+Sebelumnya kita sudah bahas tentang JOIN table, tapi sebenarnya ada banyak sekali jenis-jenis JOIN table di PostgreSQL, diantaranya :
+- INNER JOIN
+- LEFT JOIN
+- RIGHT JOIN
+- FULL JOIN
+
+## Inner Join
+- INNER JOIN adalah mekanisme JOIN, dimana terdapat relasi antara tabel pertama dan tabel kedua
+- Jika ada data di tabel pertama yang tidak memiliki relasi di table kedua ataupun sebaliknya, maka hasil INNER JOIN tidak akan ditampilkan
+- Ini adalah default JOIN di PostgreSQL
+- Jika kita menggunakan JOIN seperti yang sudah kita praktekan sebelumnya, sebenarnya itu akan melakukan INNER JOIN
+
+## Inner Join Diagram
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_5#slide=id.ga851a47433_0_5](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_5#slide=id.ga851a47433_0_5)
+
+## Melakukan Inner Join
+```sql
+--- query inner join 
+insert into products(id, name, price, quantity)
+values('7', 'bob', 10000, 2);
+
+select * from category as c -- products yang tidak mengandung id_category tidak di tampikan
+    inner join products as p on p.id_category = c.id
+```
+
+## Left Join
+- LEFT JOIN adalah mekanisme JOIN seperti INNER JOIN, namun semua data di table pertama akan diambil juga
+- Jika ada yang tidak memiliki relasi di table kedua, maka hasilnya akan NULL
+
+## Left Join Diagram
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_15#slide=id.ga851a47433_0_15](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_15#slide=id.ga851a47433_0_15)
+
+## Melakukan Left Join
+```sql
+-- query left join
+insert into category(name)
+values('cungpret');
+
+select * from category as c -- semua data category di tampilkan dan table join yang tidak mengandung data relasi kategori gak di tampilin
+    left join products as p on p.id_category = c.id
+```
+
+## Right Join
+- RIGHT JOIN adalah mekanisme JOIN seperti INNER JOIN, namun semua data di table kedua akan diambil juga
+- Jika ada yang tidak memiliki relasi di table pertama, maka hasilnya akan NULL
+
+## Right Join Diagram
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_25#slide=id.ga851a47433_0_25](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_25#slide=id.ga851a47433_0_25)
+
+## Melakukan Right Join
+```sql
+-- query right join
+select * from category as c -- semua data products di tampilkan tetapi jika ada data products yang gak mengandung data relasi akan di NULL kan
+    right join products as p on p.id_category = c.id
+```
+
+## Full Join
+- Full Join adalah join dimana semua data di tabel pertama dan kedua akan ditampilkan
+- Jika tidak ada data join, maka hasilnya akan berisi data Null
+
+## Full Join Diagram
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.g24634f0ad98_0_55#slide=id.g24634f0ad98_0_55](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.g24634f0ad98_0_55#slide=id.g24634f0ad98_0_55)
+
+## Menggunakan Full Outer Join
+```sql
+-- query full join
+select * from category as c -- semua data di kedua tabel akan di tampilkan tetapi jika tidak ada relasi satu sama lain akan di null kan
+    full join products as p on p.id_category = c.id
+```
+
+
 
 
 

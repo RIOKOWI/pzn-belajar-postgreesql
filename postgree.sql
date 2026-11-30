@@ -620,3 +620,26 @@ select * from orders as o
     join order_details as od on od.id_order = o.id
     join products as p on od.id_product = p.id
 where o.id = 1;
+
+--- query inner join 
+insert into products(id, name, price, quantity)
+values('7', 'bob', 10000, 2);
+
+select * from category as c -- products yang tidak mengandung id_category tidak di tampikan
+    inner join products as p on p.id_category = c.id
+
+
+-- query left join
+insert into category(name)
+values('cungpret');
+
+select * from category as c -- semua data category di tampilkan dan table join yang tidak mengandung data relasi kategori gak di tampilin
+    left join products as p on p.id_category = c.id
+
+-- query right join
+select * from category as c -- semua data products di tampilkan tetapi jika ada data products yang gak mengandung data relasi akan di NULL kan
+    right join products as p on p.id_category = c.id
+
+-- query full join
+select * from category as c -- semua data di kedua tabel akan di tampilkan tetapi jika tidak ada relasi satu sama lain akan di null kan
+    full join products as p on p.id_category = c.id
