@@ -724,3 +724,20 @@ commit; -- kalo mau menyimpan permanen ke db
 
 
 select * from products;
+-- query locking
+start transaction;
+
+update products
+set description = 'maafin resbob'
+where id = 7;
+
+-- jika user lain melakukan perubahan data tapi trasancation ini belum di commit/rollback, user lain tidak bisa melakukan perubahan data
+-- contoh di psql : belajar=# update products set quantity = 1 where id = 7; belum akan di eksekusi
+
+commit;
+
+-- belajar=# update products set quantity = 1 where id = 7;
+-- UPDATE 1
+-- belajar=#
+-- setelah commit baru di eksekusi
+
