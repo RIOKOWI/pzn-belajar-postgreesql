@@ -1,4 +1,4 @@
--- Active: 1795849637259@@127.0.0.1@5432@belajar
+-- Active: 1795849637259@@127.0.0.1@5432@belajar_restore
 select datname from pg_database; -- melihat semua database yang ada
 
 create database belajar; -- query membuat database
@@ -807,3 +807,11 @@ grant insert, update, delete, select on all tables in schema public to rio; -- k
 grant insert, update, delete, select on customer to achyar; -- kasih hak akses input, ubah, hapus, pilih ke tabel customer kepada role achyar
 
 revoke insert, update, delete, select on customer from achyar; -- hapus hak akses input, ubah, hapus, pilih ke tabel customer dari role achyar
+
+
+
+-- query buat db baru untuk restore db
+create database belajar_restore;
+
+-- sesudah di restore
+select * from products;

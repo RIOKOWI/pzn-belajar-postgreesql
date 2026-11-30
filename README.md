@@ -1,3 +1,4 @@
+-- Active: 1795849637259@@127.0.0.1@5432@belajar_restore
 # PostgreSQL Database
 [https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM)
 
@@ -1905,6 +1906,28 @@ contoh file backup :
 [backup-belajar1.sql](backup-belajar1.sql)
 
 ---
+
+# Restore Database
+## Restore Database
+- Selain melakukan backup database, di PostgreSQL juga kita bisa melakukan proses restore data dari file hasil backup
+- Untuk melakukan restore database, kita bisa menggunakan aplikasi psql dari PostgreSQL
+
+## Membuat Database untuk Restore
+```sql
+-- query buat db baru untuk restore db
+create database belajar_restore;
+
+-- sesudah di restore
+select * from products;
+```
+
+## Restore Database
+```
+psql --host=localhost --port=5432 --dbname=belajar_restore --username=postgres --file=C:/Users/owi/pzn-belajar-postgreesql/backup-belajar1.sql
+```
+
+
+
 
 Contoh di file :
 - [postgree.sql](postgree.sql)
