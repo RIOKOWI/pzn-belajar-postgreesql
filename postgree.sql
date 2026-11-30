@@ -643,3 +643,15 @@ select * from category as c -- semua data products di tampilkan tetapi jika ada 
 -- query full join
 select * from category as c -- semua data di kedua tabel akan di tampilkan tetapi jika tidak ada relasi satu sama lain akan di null kan
     full join products as p on p.id_category = c.id
+
+
+-- query subqueries where clause
+select * from products
+where price > (select avg(price) from products); -- hitung dulu rata rata harganya() lalu bandingin dengan operator perbandingan lebih dari >
+
+
+-- queries subqueries from clause
+select max(price) as "Harga Tinggi"
+from (select p.price as price
+        from category as c
+            join products as p on p.id_category = c.id) as contoh; -- filter product yang harga paling tinggi dan memiliki relasi data category
