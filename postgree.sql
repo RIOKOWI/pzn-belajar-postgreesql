@@ -705,4 +705,22 @@ except
 select distinct email from guestbooks; -- tampilkan data email customer yang tidak ada/tidak pernah ada di table guestbooks
 
 
+--- query transaction
+start transaction ; -- memulai transaction
 
+insert into guestbooks(email, title, content)
+values('resbob@gmail.com', 'maafin resbob', 'transaction 1');
+insert into guestbooks(email, title, content)
+values('resbob@gmail.com', 'maafin resbob', 'transaction 2');
+insert into guestbooks(email, title, content)
+values('resbob@gmail.com', 'maafin resbob', 'transaction 3');
+insert into guestbooks(email, title, content)
+values('resbob@gmail.com', 'maafin resbob', 'transaction 4');
+
+select * from guestbooks;
+
+rollback; -- kalo mau batalin semue query di dalam transaction
+commit; -- kalo mau menyimpan permanen ke db
+
+
+select * from products;

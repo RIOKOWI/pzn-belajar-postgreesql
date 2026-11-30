@@ -1626,7 +1626,64 @@ select distinct email from guestbooks; -- tampilkan data email customer yang tid
 
 ---
 
+# Transaction
+## Kenapa Butuh Transaction?
+- Saat membuat aplikasi berbasis database, jarang sekali kita akan melakukan satu jenis perintah SQL per aksi yang dibuat aplikasi
+- Contoh, ketika membuat toko online, ketika customer menekan tombol Pesan, banyak yang harus kita lakukan, misal
+    - Membuat data pesanan di tabel order
+    - Membuat data detail pesanan di tabel order detail
+    - Menurunkan quantity di tabel produk
+    - Dan yang lainnya
+- Artinya, bisa saja dalam satu aksi, kita akan melakukan beberapa perintah sekaligus
+- Jika terjadi kesalahan di salah satu perintah, harapannya adalah perintah-perintah sebelumnya dibatalkan, agar data tetap konsisten
 
+## Database Transaction
+- Database transaction adalah fitur di DBMS dimana kita bisa memungkinan beberapa perintah dianggap menjadi sebuah kesatuan perintah yang kita sebut transaction
+- Jika terdapat satu saja proses gagal di transaction, maka secara otomatis perintah-perintah sebelumnya akan dibatalkan
+- Jika sebuah transaction sukses, maka semua perintah akan dipastikan sukses
+
+
+## Membuat Transaction
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_191#slide=id.ga851a47433_0_191](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_191#slide=id.ga851a47433_0_191)
+
+## Membatalkan Transaction
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_196#slide=id.ga851a47433_0_196](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_196#slide=id.ga851a47433_0_196)
+
+## Transaction di PostgreSQL
+| Perintah          | Keterangan                                                                                                |
+| ----------------- | --------------------------------------------------------------------------------------------------------- |
+| START TRANSACTION | Memulai proses transaksi, proses selanjutnya akan dianggap transaksi sampai perintah COMMIT atau ROLLBACK |
+| COMMIT            | Menyimpan secara permanen seluruh proses transaksi                                                        |
+| ROLLBACK          | Membatalkan secara permanen seluruh proses transaksi                                                      |
+
+## Yang Tidak Bisa Menggunakan Transaction
+- Perintah DDL (Data Definition Language) tidak bisa menggunakan fitur transaction
+- DDL adalah perintah-perintah yang digunakan untuk merubah struktur, seperti membuat tabel, menambah kolom, menghapus tabel, menghapus database, dan sejenisnya
+- Transaction hanya bisa dilakukan pada perintah DML (Data Manipulation Language), seperti operasi INSERT, UPDATE dan DELETE
+
+```sql
+--- query transaction
+start transaction ; -- memulai transaction
+
+insert into guestbooks(email, title, content)
+values('resbob@gmail.com', 'maafin resbob', 'transaction 1');
+insert into guestbooks(email, title, content)
+values('resbob@gmail.com', 'maafin resbob', 'transaction 2');
+insert into guestbooks(email, title, content)
+values('resbob@gmail.com', 'maafin resbob', 'transaction 3');
+insert into guestbooks(email, title, content)
+values('resbob@gmail.com', 'maafin resbob', 'transaction 4');
+
+select * from guestbooks;
+
+rollback; -- kalo mau batalin semue query di dalam transaction
+commit; -- kalo mau menyimpan permanen ke db
+```
+
+---
+
+
+---
 
 Contoh di file :
 - [postgree.sql](postgree.sql)
