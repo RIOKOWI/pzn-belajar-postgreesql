@@ -749,3 +749,43 @@ select * from products where id = 7 for update; -- lock record agar tidak bisa d
 -- user lain masih bisa update data record yang lain selain id 7/yang di lock record manual
 
 rollback;
+
+
+-- query lihat schema saat ini
+select current_schema();
+
+show search_path;
+
+-- query membuat schema baru
+create schema contoh;
+
+drop schema contoh;
+
+
+-- query pindah schema
+set search_path to contoh;
+show search_path;
+select current_schema;
+
+
+-- query manual membuat dan ddl di schema lain
+create table contoh.products(
+    id serial not null,
+    name varchar(100) not null,
+    description text,
+    price int not null,
+    quantity int not null default 0,
+    created_at timestamp not null default current_timestamp,
+    primary key (id),
+    constraint price_check check (price >= 1000)
+);
+
+
+drop table contoh.prodcuts;
+
+select * from contoh.products;
+
+insert into contoh.products(name, price, quantity)
+values('resbob1',10000,  10),
+      ('resbob2', 20000, 20),
+      ('resbob3', 30000, 30);

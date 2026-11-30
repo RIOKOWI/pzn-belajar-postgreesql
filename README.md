@@ -1743,6 +1743,80 @@ rollback;
 
 ---
 
+
+# Schema
+## Schema
+- Diawal, kita mengibaratkan bahwa database adalah sebuah folder, dan table adalah file-file nya
+- Di PostgreSQL, terdapat fitur bernama Schema, anggap saja ini adalah folder didalam database
+- Saat kita membuat database, secara tidak sadar sebenarnya kita menyimpan semua table kita di schema public
+- Kita bisa membuat schema lain, dan pada schema yang berbeda, kita bisa membuat table dengan nama yang sama
+
+## Diagram Schema
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.g24634f0ad98_0_108#slide=id.g24634f0ad98_0_108](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.g24634f0ad98_0_108#slide=id.g24634f0ad98_0_108)
+
+## Public Schema
+- Saat kita membuat database di PostgreSQL, secara otomatis terdapat schema bernama public
+- Dan saat kita membuat table, secara otomatis kita akan membuat table tersebut di schema public
+
+## Melihat Schema Saat Ini
+```sql
+-- query lihat schema saat ini
+select current_schema();
+
+show search_path;
+```
+
+
+## Membuat dan Menghapus Schema
+```sql
+-- query membuat schema baru
+create schema contoh;
+
+drop schema contoh;
+```
+
+## Pindah Schema
+```sql
+-- query pindah schema
+set search_path to contoh;
+show search_path;
+select current_schema;
+```
+
+## Membuat Table di Schema
+- Saat kita membuat table, secara otomatis PostgreSQL akan membuatkan table di schema yang sedang kita pilih
+- Jika kita ingin menentukan schema secara manual tanpa menggunakan schema yang sedang dipilih, kita bisa menambahkan prefix nama schema di awal nama table nya
+- Misal namaschema.namatable
+- Termasuk jika ingin melakukan operasi DML ke table, bisa menggunakan prefix namaschema
+
+## Membuat Table
+```sql
+-- query manual membuat dan ddl di schema lain
+create table contoh.products(
+    id serial not null,
+    name varchar(100) not null,
+    description text,
+    price int not null,
+    quantity int not null default 0,
+    created_at timestamp not null default current_timestamp,
+    primary key (id),
+    constraint price_check check (price >= 1000)
+);
+
+
+drop table contoh.prodcuts;
+
+select * from contoh.products;
+
+insert into contoh.products(name, price, quantity)
+values('resbob1',10000,  10),
+      ('resbob2', 20000, 20),
+      ('resbob3', 30000, 30);
+```
+
+---
+
+
 Contoh di file :
 - [postgree.sql](postgree.sql)
 
