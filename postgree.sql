@@ -655,3 +655,54 @@ select max(price) as "Harga Tinggi"
 from (select p.price as price
         from category as c
             join products as p on p.id_category = c.id) as contoh; -- filter product yang harga paling tinggi dan memiliki relasi data category
+
+
+
+-- query set operator
+create table guestbooks(
+    id serial not null,
+    email varchar(100) not null ,
+    title varchar(100) not null,
+    content text,
+    primary key(id)
+);
+
+insert into guestbooks(email, title, content)
+values('bob1@gmail.com', 'maafin resbob', ''),
+      ('bob2@gmail.com', 'cilok enak', 'bumbu kacang diaduk'),
+      ('bigmo@gmail.com', 'nonton kdm', 'petualangan kdm nolong sunda'),
+      ('bigmo@gmail.com', 'samsu', '');
+
+select * from guestbooks;
+
+-- query union
+select distinct email from customer
+union
+select distinct email from guestbooks; -- hapus duplikat email di kedua tabel lalu tampilkan semua email yang sudah tidak duplikat
+
+-- query union all
+select distinct email from customer
+union all
+select distinct email from guestbooks; -- tampilkan semua data email di kedua table sekalipun data nya duplikat
+
+
+select email, count(email)
+from (select distinct email from customer
+union all
+select distinct email from guestbooks) as contoh
+group by email; -- menghitung berapa kali 1 email muncul/duplikat
+
+
+-- query intersect
+select distinct email from customer
+intersect
+select distinct email from guestbooks; -- tampilkan data email yang data nya hanya ada di kedua table
+
+
+-- query except
+select distinct email from customer
+except
+select distinct email from guestbooks; -- tampilkan data email customer yang tidak ada/tidak pernah ada di table guestbooks
+
+
+

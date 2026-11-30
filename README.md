@@ -1532,20 +1532,104 @@ from (select p.price as price
 
 ---
 
+# Set Operator
+## Set Operator
+PostgreSQL mendukung operator Set, dimana ini adalah operasi antara hasil dari dua SELECT query. Ada banyak jenis operator Set, yaitu :
+- UNION
+- UNION ALL
+- INTERSECT, dan
+- EXCEPT
+
+## Membuat Table Guest Book
+```sql
+create table guestbooks(
+    id serial not null,
+    email varchar(100) not null ,
+    title varchar(100) not null,
+    content text,
+    primary key(id)
+);
+
+insert into guestbooks(email, title, content)
+values('bob1@gmail.com', 'maafin resbob', ''),
+      ('bob2@gmail.com', 'cilok enak', 'bumbu kacang diaduk'),
+      ('bob3@gmail.com', 'nonton kdm', 'petualangan kdm nolong sunda'),
+      ('bob4@gmail.com', 'samsu', '');
+```
+
+## UNION
+- UNION adalah operasi menggabungkan dua buah SELECT query, dimana jika terdapat data yang duplikat, data duplikatnya akan dihapus dari hasil query
 
 
+## Diagram UNION
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_114#slide=id.ga851a47433_0_114](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_114#slide=id.ga851a47433_0_114)
+
+## Melakukan Query UNION
+```sql
+-- query union
+select distinct email from customer
+union
+select distinct email from guestbooks; -- hapus duplikat email di kedua tabel lalu tampilkan semua email yang sudah tidak duplikat
+```
+
+## UNION ALL
+- UNION ALL adalah operasi yang sama dengan UNION, namun data duplikat tetap akan ditampilkan di hasil query nya
+
+## Diagram UNION ALL
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_125#slide=id.ga851a47433_0_125](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_125#slide=id.ga851a47433_0_125)
+
+## Melakukan Query UNION ALL
+```sql
+-- query union all
+select distinct email from customer
+union all
+select distinct email from guestbooks; -- tampilkan semua data email di kedua table sekalipun data nya duplikat
 
 
+select email, count(email)
+from (select distinct email from customer
+union all
+select distinct email from guestbooks) as contoh
+group by email; -- menghitung berapa kali 1 email muncul/duplikat
+```
 
+## INTERSECT
+- INTERSECT adalah operasi menggabungkan dua query, namun yang diambil hanya data yang terdapat pada hasil query pertama dan query kedua
+- Data yang tidak hanya ada di salah satu query, kan dihapus di hasil operasi INTERSECT 
+- Data nya muncul tidak dalam keadaan duplikat
 
+## Diagram INTERSECT
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_131#slide=id.ga851a47433_0_131](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_131#slide=id.ga851a47433_0_131)
 
+## Melakukan Query INTERSECT
+```sql
+-- query intersect
+select distinct email from customer
+intersect
+select distinct email from guestbooks; -- tampilkan data email yang data nya hanya ada di kedua table
+```
 
+## EXCEPT
+- EXCEPT adalah operasi dimana query pertama akan dihilangkan oleh query kedua
+- Artinya jika ada data di query pertama yang sama dengan data yang ada di query kedua, maka data tersebut akan dihapus dari hasil query EXCEPT
 
+## Diagram EXCEPT
+[https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_142#slide=id.ga851a47433_0_142](https://docs.google.com/presentation/d/1OEkr3TlSUwMPSw5g-KjE55nA9H-Y66lo-jKv4QbzlpM/edit?slide=id.ga851a47433_0_142#slide=id.ga851a47433_0_142)
 
+## Melakukan Query EXCEPT
+```sql
+-- query except
+select distinct email from customer
+except
+select distinct email from guestbooks; -- tampilkan data email customer yang tidak ada/tidak pernah ada di table guestbooks
+```
+
+---
 
 
 
 Contoh di file :
 - [postgree.sql](postgree.sql)
+
 
 
