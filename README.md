@@ -1816,6 +1816,80 @@ values('resbob1',10000,  10),
 
 ---
 
+# User Management
+## Root User
+- Secara default, PostgreSQL membuat user utama sebagai super administrator
+- Namun best practice nya, saat kita menjalankan PostgreSQL dengan aplikasi yang kita buat, sangat disarankan tidak menggunakan user utama
+- Lebih baik kita buat user khusus untuk tiap aplikasi, bahkan kita bisa batasi hak akses user tersebut, seperti hanya bisa melakukan SELECT, dan tidak boleh melakukan INSERT, UPDATE atau DELETE
+
+## Hak Akses dan User
+- Dalam user management PostgreSQL, kita akan mengenal istilah Hak Akses dari User
+
+## Membuat/Menghapus User
+```sql
+-- query user management
+create role rio; -- membuat role
+create role achyar; -- membuat role
+
+drop role rio;
+drop role achyar;
+```
+
+## Role Option
+- Saat membuat user / role, terdapat banyak opsi yang bisa kita gunakan
+- Kita bisa lihat semuanya disini : 
+- https://www.postgresql.org/docs/current/sql-createrole.html 
+- https://www.postgresql.org/docs/current/sql-alterrole.html 
+
+## Menambah Option ke User
+```sql
+-- add option
+alter role rio login password 'achyar'; -- boleh login
+alter role achyar login password 'rio'; -- boleh login
+```
+
+## Daftar Hak Akses
+- Ada banyak sekali hak akses di PostgreSQL
+- Kita bisa melihatnya di daftar tabel yang terdapat di halaman berikut :
+- https://www.postgresql.org/docs/current/sql-grant.html 
+- Setelah membuat user / role, kita bisa menambahkan hak akses ke user tersebut
+- Dan kita juga bisa menghapus hak akses yang sudah kita berikan ke user
+- https://www.postgresql.org/docs/current/sql-revoke.html 
+
+
+## Menambah/Menghapus Hak Akses ke User
+```sql
+-- query grant access/kasih hak akses ke role
+grant insert, update, delete, select on all tables in schema public to rio; -- kasih hak akses input, ubah, hapus, pilih ke semua tabel di public schema kepada role rio
+
+grant insert, update, delete, select on customer to achyar; -- kasih hak akses input, ubah, hapus, pilih ke tabel customer kepada role achyar
+
+revoke insert, update, delete, select on customer from achyar; -- hapus hak akses input, ubah, hapus, pilih ke tabel customer dari role achyar
+
+
+psql --host=localhost --port=5432 --dbname=belajar --username=rio --password=achyar
+belajar=> select * from contoh.products;
+ERROR:  permission denied for schema contoh
+LINE 1: select * from contoh.products;
+
+
+λ psql --host=localhost --port=5432 --dbname=belajar --username=achyar --password
+Password:
+psql (15.10)
+WARNING: Console code page (437) differs from Windows code page (1252)
+         8-bit characters might not work correctly. See psql reference
+         page "Notes for Windows users" for details.
+Type "help" for help.
+
+belajar=> select * from products;
+ERROR:  permission denied for table products
+belajar=>
+```
+
+---
+
+
+
 
 Contoh di file :
 - [postgree.sql](postgree.sql)

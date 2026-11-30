@@ -789,3 +789,21 @@ insert into contoh.products(name, price, quantity)
 values('resbob1',10000,  10),
       ('resbob2', 20000, 20),
       ('resbob3', 30000, 30);
+
+-- query user management
+create role rio; -- membuat role
+create role achyar; -- membuat role
+
+drop role rio;
+drop role achyar;
+
+-- add option
+alter role rio login password 'achyar'; -- boleh login
+alter role achyar login password 'rio'; -- boleh login
+
+-- query grant access/kasih hak akses ke role
+grant insert, update, delete, select on all tables in schema public to rio; -- kasih hak akses input, ubah, hapus, pilih ke semua tabel di public schema kepada role rio
+
+grant insert, update, delete, select on customer to achyar; -- kasih hak akses input, ubah, hapus, pilih ke tabel customer kepada role achyar
+
+revoke insert, update, delete, select on customer from achyar; -- hapus hak akses input, ubah, hapus, pilih ke tabel customer dari role achyar
