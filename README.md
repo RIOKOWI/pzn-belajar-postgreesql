@@ -1865,8 +1865,9 @@ grant insert, update, delete, select on all tables in schema public to rio; -- k
 grant insert, update, delete, select on customer to achyar; -- kasih hak akses input, ubah, hapus, pilih ke tabel customer kepada role achyar
 
 revoke insert, update, delete, select on customer from achyar; -- hapus hak akses input, ubah, hapus, pilih ke tabel customer dari role achyar
+```
 
-
+```
 psql --host=localhost --port=5432 --dbname=belajar --username=rio --password=achyar
 belajar=> select * from contoh.products;
 ERROR:  permission denied for schema contoh
@@ -1888,8 +1889,22 @@ belajar=>
 
 ---
 
+# Backup Database
+## Backup Database
+- Saat membuat aplikasi menggunakan database, ada baiknya kita selalu melakukan backup data secara reguler
+- Untungnya PostgreSQL mendukung proses backup database
+- Untuk melakukan backup database, kita tidak menggunakan perintah SQL, melainkan PostgreSQL menyediakan sebuah aplikasi khusus untuk melakukan backup database, namanya adalah pg_dump
+- https://www.postgresql.org/docs/current/app-pgdump.html 
 
+## Melakukan Backup Database 
+```
+pg_dump --host=localhost --port=5432 --dbname=belajar --username=postgres --format=plain --file=C:/Users/owi/pzn-belajar-postgreesql/backup-belajar1.sql
+```
 
+contoh file backup :
+[backup-belajar1.sql](backup-belajar1.sql)
+
+---
 
 Contoh di file :
 - [postgree.sql](postgree.sql)
