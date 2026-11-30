@@ -741,3 +741,11 @@ commit;
 -- belajar=#
 -- setelah commit baru di eksekusi
 
+
+-- query locking record manual
+start transaction;
+
+select * from products where id = 7 for update; -- lock record agar tidak bisa di ubah user lain
+-- user lain masih bisa update data record yang lain selain id 7/yang di lock record manual
+
+rollback;
